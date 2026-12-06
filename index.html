@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CastFrame · 多窗直播录屏台</title>
+  <link rel="stylesheet" href="./stage.css" />
+</head>
+<body>
+  <div id="viewport-shell" class="viewport-shell">
+    <div id="stage-canvas" class="stage-canvas">
+      <!-- 1. 预览素材容器（每个窗口独立一层，默认完全透明，仅在浏览器拖入/加载预览时显示） -->
+      <div id="preview-media-container" class="preview-media-container" aria-hidden="true"></div>
+
+      <!-- 2. 自定义背景层（使用 SVG mask 对所有演示窗口的屏幕区域进行精确圆角透明镂空） -->
+      <svg id="bg-svg" class="bg-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <!-- 深色预设渐变 -->
+          <linearGradient id="preset-obsidian" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0b0d17" />
+            <stop offset="48%" stop-color="#14182b" />
+            <stop offset="100%" stop-color="#1b1430" />
+          </linearGradient>
+          <radialGradient id="preset-obsidian-glow" cx="22%" cy="18%" r="65%">
+            <stop offset="0%" stop-color="#7c5cff" stop-opacity="0.28" />
+            <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.10" />
+            <stop offset="100%" stop-color="#0b0d17" stop-opacity="0" />
+          </radialGradient>
+
+          <linearGradient id="preset-midnight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#090d14" />
+            <stop offset="50%" stop-color="#0f172a" />
+            <stop offset="100%" stop-color="#132238" />
+          </linearGradient>
+          <radialGradient id="preset-midnight-glow" cx="80%" cy="20%" r="60%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#090d14" stop-opacity="0" />
+          </radialGradient>
+
+          <linearGradient id="preset-aurora" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0d1321" />
+            <stop offset="50%" stop-color="#16203a" />
+            <stop offset="100%" stop-color="#22193f" />
+          </linearGradient>
+          <radialGradient id="preset-aurora-glow" cx="50%" cy="10%" r="70%">
+            <stop offset="0%" stop-color="#a855f7" stop-opacity="0.26" />
+            <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.10" />
+            <stop offset="100%" stop-color="#0d1321" stop-opacity="0" />
+          </radialGradient>
+
+          <linearGradient id="preset-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#141114" />
+            <stop offset="55%" stop-color="#1e171c" />
+            <stop offset="100%" stop-color="#271c19" />
+          </linearGradient>
+          <radialGradient id="preset-warm-glow" cx="25%" cy="20%" r="65%">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.20" />
+            <stop offset="60%" stop-color="#ec4899" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#141114" stop-opacity="0" />
+          </radialGradient>
+
+          <linearGradient id="preset-matte" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#121318" />
+            <stop offset="100%" stop-color="#0c0d11" />
+          </linearGradient>
+
+          <!-- 亮色预设渐变 -->
+          <linearGradient id="preset-mist-violet" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f6f5ff" />
+            <stop offset="52%" stop-color="#ede9fe" />
+            <stop offset="100%" stop-color="#e8eeff" />
+          </linearGradient>
+          <radialGradient id="preset-mist-violet-glow" cx="20%" cy="16%" r="65%">
+            <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.30" />
+            <stop offset="58%" stop-color="#93c5fd" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#f6f5ff" stop-opacity="0" />
+          </radialGradient>
+
+          <linearGradient id="preset-cream-paper" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fdfbf7" />
+            <stop offset="52%" stop-color="#f7efe4" />
+            <stop offset="100%" stop-color="#f3e6d8" />
+          </linearGradient>
+          <radialGradient id="preset-cream-paper-glow" cx="78%" cy="18%" r="65%">
+            <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.22" />
+            <stop offset="55%" stop-color="#fb7185" stop-opacity="0.10" />
+            <stop offset="100%" stop-color="#fdfbf7" stop-opacity="0" />
+          </radialGradient>
+
+          <linearGradient id="preset-sky-breeze" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f4faff" />
+            <stop offset="52%" stop-color="#e5f2ff" />
+            <stop offset="100%" stop-color="#e0ebff" />
+          </linearGradient>
+          <radialGradient id="preset-sky-breeze-glow" cx="24%" cy="18%" r="65%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24" />
+            <stop offset="58%" stop-color="#818cf8" stop-opacity="0.12" />
+            <stop offset="100%" stop-color="#f4faff" stop-opacity="0" />
+          </radialGradient>
+
+          <linearGradient id="preset-celadon-mint" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f3faf7" />
+            <stop offset="52%" stop-color="#e4f4ee" />
+            <stop offset="100%" stop-color="#e5f0f6" />
+          </linearGradient>
+          <radialGradient id="preset-celadon-mint-glow" cx="76%" cy="22%" r="65%">
+            <stop offset="0%" stop-color="#34d399" stop-opacity="0.22" />
+            <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.10" />
+            <stop offset="100%" stop-color="#f3faf7" stop-opacity="0" />
+          </radialGradient>
+
+          <linearGradient id="preset-pure-alabaster" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f8f9fb" />
+            <stop offset="100%" stop-color="#eceff4" />
+          </linearGradient>
+
+          <!-- 底部字幕托底渐变（深色/亮色各一套） -->
+          <linearGradient id="subtitle-scrim-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#000000" stop-opacity="0" />
+            <stop offset="100%" stop-color="#000000" stop-opacity="0.62" />
+          </linearGradient>
+          <linearGradient id="subtitle-scrim-grad-light" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.72" />
+          </linearGradient>
+
+          <!-- 背景模糊滤镜 -->
+          <filter id="bg-blur-filter" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur id="bg-blur-node" stdDeviation="0" />
+          </filter>
+
+          <!-- 多窗口透明镂空遮罩：白色保留背景，黑色完全透明（alpha = 0） -->
+          <mask id="screen-cutout-mask">
+            <rect id="mask-bg-rect" x="0" y="0" width="1920" height="1080" fill="#ffffff" />
+            <g id="cutout-holes-group"></g>
+          </mask>
+        </defs>
+
+        <!-- 受镂空遮罩控制的背景总组 -->
+        <g mask="url(#screen-cutout-mask)">
+          <rect id="bg-preset-base" x="0" y="0" width="1920" height="1080" fill="url(#preset-obsidian)" />
+          <rect id="bg-preset-glow" x="0" y="0" width="1920" height="1080" fill="url(#preset-obsidian-glow)" />
+          <image
+            id="bg-custom-image"
+            x="0"
+            y="0"
+            width="1920"
+            height="1080"
+            preserveAspectRatio="xMidYMid slice"
+            visibility="hidden"
+          />
+          <rect id="bg-dim-overlay" x="0" y="0" width="1920" height="1080" fill="#06080f" opacity="0.22" />
+          <rect id="subtitle-scrim" x="0" y="920" width="1920" height="160" fill="url(#subtitle-scrim-grad)" opacity="1" />
+        </g>
+      </svg>
+
+      <!-- 3. 顶部标题栏（深色/浅色磨砂玻璃，可隐藏或通栏显示） -->
+      <header id="top-bar" class="top-bar">
+        <div class="top-bar-left">
+          <span id="brand-pill" class="brand-pill">CastFrame</span>
+          <span id="brand-divider" class="brand-divider" aria-hidden="true"></span>
+          <h1 id="topic-title" class="topic-title">功能演示与教程录制</h1>
+        </div>
+        <div class="top-bar-right">
+          <span id="subtitle-badge" class="subtitle-badge" hidden></span>
+          <span id="version-badge" class="version-badge">v1.0</span>
+        </div>
+      </header>
+
+      <!-- 4. 多窗口样机外壳容器（动态渲染每个窗口，编辑模式下支持拖拽移动与缩放） -->
+      <div id="windows-container" class="windows-container"></div>
+
+      <!-- 4.5 拖拽对齐吸附参考线（仅拖拽/缩放时显示） -->
+      <div id="snap-guides-layer" class="snap-guides-layer" aria-hidden="true"></div>
+
+      <!-- 5. 底部字幕安全区参考线（默认隐藏，仅在对齐调试时开启） -->
+      <div id="subtitle-guide" class="subtitle-guide" hidden>
+        <div class="subtitle-guide-box">
+          <span id="subtitle-guide-label">字幕预留空间 · 104px（录制前可隐藏此辅助线）</span>
+        </div>
+      </div>
+
+      <!-- 6. 右上角隐形触发按钮（仅鼠标悬停时可见，OBS 未交互时完全隐藏） -->
+      <div id="corner-trigger-zone" class="corner-trigger-zone">
+        <button id="toggle-edit-btn" class="corner-trigger-btn corner-edit-btn" type="button" title="开关画布拖拽布局模式 (快捷键 E)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span id="corner-edit-label">布局 (E)</span>
+        </button>
+        <button id="open-controls-btn" class="corner-trigger-btn" type="button" title="打开演示台设置 (快捷键 C)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>设置 (C)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. 设置抽屉（默认收起，按 C 键或点击右上角设置打开） -->
+  <aside id="control-drawer" class="control-drawer" aria-label="演示台控制面板">
+    <div class="drawer-header">
+      <div>
+        <h2>CastFrame 控制台</h2>
+        <p><kbd>C</kbd> 面板 · <kbd>E</kbd> 拖拽布局 · 方向键微调选中窗口</p>
+      </div>
+      <div class="inline-actions">
+        <button id="lang-toggle-btn" class="icon-btn lang-btn" type="button" title="Switch to English">EN</button>
+        <button id="close-controls-btn" class="icon-btn" type="button" title="收起面板 (Esc / C)">✕</button>
+      </div>
+    </div>
+
+    <!-- 分页标签 -->
+    <nav class="drawer-tabs" id="drawer-tabs" role="tablist">
+      <button type="button" class="drawer-tab is-active" data-tab="windows" role="tab">窗口</button>
+      <button type="button" class="drawer-tab" data-tab="templates" role="tab">模板</button>
+      <button type="button" class="drawer-tab" data-tab="appearance" role="tab">外观</button>
+      <button type="button" class="drawer-tab" data-tab="obs" role="tab">OBS</button>
+    </nav>
+
+    <div class="drawer-body">
+      <!-- ==================== TAB 1: 窗口管理 ==================== -->
+      <div class="tab-panel is-active" data-tab-panel="windows">
+        <section class="panel-section">
+          <div class="section-header-row">
+            <h3>演示窗口列表</h3>
+            <div class="inline-actions">
+              <button id="select-all-wins-btn" class="btn btn-ghost btn-xs" type="button" title="全选所有窗口进行批量对齐">全选</button>
+              <label class="mini-switch" title="开启后可在画布中直接拖拽和缩放窗口 (快捷键 E)">
+                <input id="toggle-edit-mode" type="checkbox" />
+                <span>画布拖拽</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="add-window-bar">
+            <button type="button" class="btn btn-primary btn-sm" data-add-window="16:9">+ 16:9 屏幕</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-add-window="4:3">+ 摄像头</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-add-window="9:16">+ 竖屏/弹幕</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-add-window="free">+ 自由框</button>
+          </div>
+
+          <div id="window-list" class="window-list"></div>
+          <div class="multi-select-tip">提示：按住 <kbd>Ctrl</kbd> 或 <kbd>Shift</kbd> 点击列表/画布可多选窗口对齐；<kbd>Ctrl+Z</kbd> 可撤销</div>
+
+          <!-- 多选对齐工具条（选中 ≥2 个窗口时显示） -->
+          <div id="multi-align-bar" class="multi-align-bar" hidden>
+            <div class="section-header-row">
+              <span id="multi-align-label" class="sub-box-title">已选 2 个窗口（对齐 / 批量拖动）</span>
+              <button id="clear-multi-select-btn" class="btn btn-ghost btn-xs" type="button">仅选当前</button>
+            </div>
+            <div class="align-btn-grid">
+              <button type="button" class="btn btn-ghost btn-xs" data-multi-align="left">左对齐</button>
+              <button type="button" class="btn btn-ghost btn-xs" data-multi-align="center-x">水平居中</button>
+              <button type="button" class="btn btn-ghost btn-xs" data-multi-align="right">右对齐</button>
+              <button type="button" class="btn btn-ghost btn-xs" data-multi-align="top">顶对齐</button>
+              <button type="button" class="btn btn-ghost btn-xs" data-multi-align="center-y">垂直居中</button>
+              <button type="button" class="btn btn-ghost btn-xs" data-multi-align="bottom">底对齐</button>
+              <button type="button" class="btn btn-ghost btn-xs" data-multi-align="same-w" title="统一宽度为当前主选中窗口的宽度">等宽</button>
+              <button type="button" class="btn btn-ghost btn-xs" data-multi-align="same-h" title="统一高度为当前主选中窗口的高度">等高</button>
+              <button type="button" class="btn btn-ghost btn-xs" data-multi-align="dist-x" id="btn-dist-x" title="需选中至少 3 个窗口">水平等距</button>
+              <button type="button" class="btn btn-ghost btn-xs" data-multi-align="dist-y" id="btn-dist-y" title="需选中至少 3 个窗口">垂直等距</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-section" id="selected-window-section">
+          <div class="section-header-row">
+            <h3 id="selected-window-heading">当前选中窗口</h3>
+            <div class="inline-actions">
+              <button id="win-duplicate-btn" class="btn btn-ghost btn-xs" type="button" title="复制此窗口">复制窗口</button>
+              <button id="win-delete-btn" class="btn btn-danger btn-xs" type="button" title="删除此窗口">删除</button>
+            </div>
+          </div>
+
+          <div class="style-batch-bar">
+            <button id="win-copy-style-btn" class="btn btn-ghost btn-xs" type="button" title="复制当前窗口的标题、边框、圆角与阴影样式（不含大小位置）">复制样式</button>
+            <button id="win-paste-style-btn" class="btn btn-ghost btn-xs" type="button" disabled title="将已复制的样式粘贴到当前窗口">粘贴样式</button>
+            <button id="win-apply-style-all-btn" class="btn btn-ghost btn-xs" type="button" title="将当前窗口样式一键同步到所有其他窗口（保持各自大小位置不变）">样式应用到全部</button>
+            <label class="mini-switch style-sync-toggle" title="开启后，修改标题风格、字体、边框、圆角、阴影时会实时同步到全部窗口（大小位置仍独立）">
+              <input id="toggle-sync-all-style" type="checkbox" />
+              <span>统一设置全部</span>
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span>窗口名称（用于 OBS 标识）</span>
+              <input id="input-win-name" type="text" placeholder="主屏幕" />
+            </label>
+            <label class="field field-sm">
+              <span>比例锁定</span>
+              <select id="input-win-aspect">
+                <option value="16:9">16:9</option>
+                <option value="4:3">4:3</option>
+                <option value="1:1">1:1</option>
+                <option value="9:16">9:16</option>
+                <option value="custom" id="opt-win-aspect-custom">锁定当前比例</option>
+                <option value="free">自由比例</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="field">
+            <span>窗口标题与边框样式</span>
+            <div class="segmented-control segmented-control-4" id="chrome-style-switch">
+              <button type="button" class="seg-btn is-active" data-chrome="macos">macOS</button>
+              <button type="button" class="seg-btn" data-chrome="windows">Windows</button>
+              <button type="button" class="seg-btn" data-chrome="floating">外置标题</button>
+              <button type="button" class="seg-btn" data-chrome="frameless">无标题</button>
+            </div>
+          </div>
+
+          <label class="field" id="field-win-title">
+            <span id="label-win-title">窗口标题文字</span>
+            <input id="input-window-title" type="text" placeholder="例如：MAIN / CAM / 主画面" />
+          </label>
+
+          <!-- 外置标题专属设置（字体、位置、偏移、颜色） -->
+          <div class="sub-box" id="floating-title-options" hidden>
+            <div class="section-header-row">
+              <span class="sub-box-title">外置标题样式（字体与位置）</span>
+              <div class="inline-actions">
+                <label class="mini-switch">
+                  <input id="toggle-title-bold" type="checkbox" checked />
+                  <span>粗体</span>
+                </label>
+                <label class="mini-switch">
+                  <input id="toggle-title-italic" type="checkbox" />
+                  <span>斜体</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span>标题位置</span>
+                <select id="input-title-pos">
+                  <option value="top-left">左上角</option>
+                  <option value="top-center">顶部居中</option>
+                  <option value="top-right">右上角</option>
+                  <option value="bottom-left">左下角</option>
+                  <option value="bottom-center">底部居中</option>
+                  <option value="bottom-right">右下角</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>文字样式</span>
+                <select id="input-title-backdrop">
+                  <option value="none">纯文字（贴边）</option>
+                  <option value="outline">深色描边</option>
+                  <option value="pill">胶囊底色</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <span>选择字体（内置预设 + 本机已安装字体）</span>
+                <button id="load-local-fonts-btn" class="btn btn-ghost btn-xs" type="button" title="读取系统已安装字体列表">读取本机字体</button>
+              </div>
+              <select id="input-title-font-preset">
+                <optgroup label="内置推荐风格">
+                  <option value="">跟随界面默认</option>
+                  <option value="Bahnschrift, 'DIN Alternate', 'Segoe UI', sans-serif">工业无衬线 (Bahnschrift)</option>
+                  <option value="Impact, 'Arial Black', 'Microsoft YaHei', sans-serif">粗黑标题 (Impact)</option>
+                  <option value="'YouYuan', 'PingFang SC', 'Microsoft YaHei UI', sans-serif">圆体可爱 (幼圆)</option>
+                  <option value="'Cascadia Code', 'JetBrains Mono', Consolas, monospace">等宽极客 (Mono)</option>
+                  <option value="Georgia, 'Songti SC', 'SimSun', serif">优雅衬线 (Serif)</option>
+                </optgroup>
+                <optgroup id="local-fonts-optgroup" label="本机已安装字体"></optgroup>
+              </select>
+            </div>
+
+            <label class="field">
+              <span>搜索 / 自定义字体名（可选，优先于上方预设）</span>
+              <input id="input-title-font-custom" type="text" list="local-fonts-datalist" placeholder="点击下拉搜索或输入本机任意字体名" />
+              <datalist id="local-fonts-datalist"></datalist>
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <div class="field-label-row">
+                  <span>字号</span>
+                  <span id="val-title-size" class="field-value">42px</span>
+                </div>
+                <input id="input-title-size" type="range" min="14" max="96" step="1" value="42" />
+              </label>
+              <label class="field">
+                <div class="field-label-row">
+                  <span>字距</span>
+                  <span id="val-title-spacing" class="field-value">2px</span>
+                </div>
+                <input id="input-title-spacing" type="range" min="-2" max="16" step="1" value="2" />
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <div class="field-label-row">
+                  <span>水平偏移 X</span>
+                  <span id="val-title-ox" class="field-value">0px</span>
+                </div>
+                <input id="input-title-ox" type="range" min="-160" max="160" step="1" value="0" />
+              </label>
+              <label class="field">
+                <div class="field-label-row">
+                  <span>垂直偏移 Y</span>
+                  <span id="val-title-oy" class="field-value">0px</span>
+                </div>
+                <input id="input-title-oy" type="range" min="-100" max="100" step="1" value="0" />
+              </label>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <span>标题颜色</span>
+                <div class="inline-actions">
+                  <span id="val-title-color" class="field-value">跟随边框</span>
+                  <button type="button" class="btn btn-ghost btn-xs" id="reset-title-color-btn">跟随边框</button>
+                  <label class="color-picker-wrap" title="自定义标题颜色">
+                    <input id="input-title-color" type="color" value="#f5edb6" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="num-grid-4">
+            <label class="field">
+              <span>X</span>
+              <input id="input-win-x" type="number" min="0" max="1920" step="1" />
+            </label>
+            <label class="field">
+              <span>Y</span>
+              <input id="input-win-y" type="number" min="0" max="1080" step="1" />
+            </label>
+            <label class="field">
+              <span>宽 W</span>
+              <input id="input-win-w" type="number" min="80" max="1920" step="1" />
+            </label>
+            <label class="field">
+              <span>高 H</span>
+              <input id="input-win-h" type="number" min="80" max="1080" step="1" />
+            </label>
+          </div>
+
+          <div class="quick-align-row">
+            <button type="button" class="btn btn-ghost btn-xs" id="win-center-x-btn">水平居中</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="win-center-y-btn">垂直居中</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="win-autofit-btn" title="单屏自动铺满安全区（随字幕高度联动）">单屏自动适配</button>
+          </div>
+
+          <label class="field">
+            <div class="field-label-row">
+              <span>窗口圆角</span>
+              <span id="val-win-radius" class="field-value">14px</span>
+            </div>
+            <input id="input-win-radius" type="range" min="0" max="36" step="1" value="14" />
+          </label>
+
+          <!-- 窗口边框与阴影设置 -->
+          <div class="sub-box">
+            <div class="section-header-row">
+              <span class="sub-box-title">边框与阴影</span>
+              <label class="mini-switch">
+                <input id="toggle-win-shadow" type="checkbox" checked />
+                <span>窗口阴影</span>
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <div class="field-label-row">
+                  <span>边框粗细</span>
+                  <span id="val-win-border-width" class="field-value">1px</span>
+                </div>
+                <input id="input-win-border-width" type="range" min="0" max="10" step="1" value="1" />
+              </label>
+              <label class="field field-sm">
+                <span>线型</span>
+                <select id="input-win-border-style">
+                  <option value="solid">实线</option>
+                  <option value="dashed">虚线</option>
+                  <option value="double">双线</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <span>边框颜色</span>
+                <span id="val-win-border-color" class="field-value">跟随主题</span>
+              </div>
+              <div class="color-swatch-row" id="win-border-swatches">
+                <button type="button" class="swatch-btn swatch-auto is-active" data-color="" title="跟随主题默认">默认</button>
+                <button type="button" class="swatch-btn" data-color="#a78bfa" style="--swatch:#a78bfa" title="主题紫"></button>
+                <button type="button" class="swatch-btn" data-color="#38bdf8" style="--swatch:#38bdf8" title="天空蓝"></button>
+                <button type="button" class="swatch-btn" data-color="#34d399" style="--swatch:#34d399" title="翠绿"></button>
+                <button type="button" class="swatch-btn" data-color="#fbbf24" style="--swatch:#fbbf24" title="琥珀金"></button>
+                <button type="button" class="swatch-btn" data-color="#fb7185" style="--swatch:#fb7185" title="珊瑚红"></button>
+                <button type="button" class="swatch-btn" data-color="#ffffff" style="--swatch:#ffffff" title="纯白"></button>
+                <label class="color-picker-wrap" title="自定义颜色">
+                  <input id="input-win-border-color" type="color" value="#a78bfa" />
+                </label>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <div class="field-label-row">
+                  <span>边框不透明度</span>
+                  <span id="val-win-border-opacity" class="field-value">100%</span>
+                </div>
+                <input id="input-win-border-opacity" type="range" min="10" max="100" step="5" value="100" />
+              </label>
+              <label class="field">
+                <div class="field-label-row">
+                  <span>外发光强度</span>
+                  <span id="val-win-border-glow" class="field-value">0px</span>
+                </div>
+                <input id="input-win-border-glow" type="range" min="0" max="32" step="2" value="0" />
+              </label>
+            </div>
+          </div>
+
+          <div class="sub-box">
+            <div class="sub-box-title">当前窗口本地预览素材（仅浏览器预览）</div>
+            <div class="btn-row">
+              <label class="btn btn-ghost btn-sm file-btn">
+                载入视频 / 截图
+                <input id="input-media-file" type="file" accept="video/*,image/*" hidden />
+              </label>
+              <button id="clear-media-btn" class="btn btn-ghost btn-sm" type="button">清空当前</button>
+              <button id="clear-all-media-btn" class="btn btn-ghost btn-sm" type="button">清空全部</button>
+            </div>
+            <div id="video-controls-row" class="btn-row" hidden>
+              <button id="toggle-play-btn" class="btn btn-ghost btn-xs" type="button">暂停 / 播放</button>
+              <button id="toggle-mute-btn" class="btn btn-ghost btn-xs" type="button">取消静音</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== TAB 2: 模板管理 ==================== -->
+      <div class="tab-panel" data-tab-panel="templates">
+        <section class="panel-section">
+          <div class="section-header-row">
+            <h3>保存当前布局为模板</h3>
+            <span id="active-template-badge" class="active-tpl-badge">标准单屏</span>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span>模板名称</span>
+              <input id="input-tpl-name" type="text" placeholder="例如：B站直播间 / 教程录屏" />
+            </label>
+            <label class="field field-sm">
+              <span>分类标签</span>
+              <select id="input-tpl-category">
+                <option value="演示">演示</option>
+                <option value="直播">直播</option>
+                <option value="录屏">录屏</option>
+                <option value="游戏">游戏</option>
+                <option value="教学">教学</option>
+                <option value="自定义">自定义</option>
+              </select>
+            </label>
+          </div>
+          <div class="btn-row">
+            <button id="save-new-tpl-btn" class="btn btn-primary btn-sm" type="button">另存为新模板</button>
+            <button id="update-cur-tpl-btn" class="btn btn-ghost btn-sm" type="button" hidden>覆盖保存当前模板</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h3>内置场景模板</h3>
+          <div id="builtin-template-list" class="template-list"></div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-header-row">
+            <h3>我的自定义模板</h3>
+            <div class="inline-actions">
+              <button id="export-tpls-btn" class="btn btn-ghost btn-xs" type="button">导出 JSON</button>
+              <label class="btn btn-ghost btn-xs file-btn">
+                导入
+                <input id="import-tpls-file" type="file" accept="application/json,.json" hidden />
+              </label>
+            </div>
+          </div>
+          <div id="custom-template-list" class="template-list"></div>
+        </section>
+      </div>
+
+      <!-- ==================== TAB 3: 外观与字幕 ==================== -->
+      <div class="tab-panel" data-tab-panel="appearance">
+        <!-- 画布分辨率与方向 -->
+        <section class="panel-section">
+          <div class="field">
+            <span>画布分辨率与方向（横屏切换时自动等比换算坐标）</span>
+            <div class="segmented-control segmented-control-full" id="orientation-switch">
+              <button type="button" class="seg-btn is-active" data-orientation="landscape">横屏 1080P</button>
+              <button type="button" class="seg-btn" data-orientation="landscape-2k">横屏 2K</button>
+              <button type="button" class="seg-btn" data-orientation="portrait">竖屏 1080P</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 顶部标题栏 -->
+        <section class="panel-section">
+          <div class="section-header-row">
+            <h3>顶部标题栏</h3>
+            <label class="mini-switch">
+              <input id="toggle-top-bar" type="checkbox" checked />
+              <span>显示</span>
+            </label>
+          </div>
+          <div id="top-bar-fields" class="stack-fields">
+            <div class="theme-mode-row">
+              <span class="theme-mode-label">标题栏宽度</span>
+              <div class="segmented-control" id="topbar-align-switch">
+                <button type="button" class="seg-btn is-active" data-align="auto">随窗口对齐</button>
+                <button type="button" class="seg-btn" data-align="full">画布通栏</button>
+              </div>
+            </div>
+            <label class="field">
+              <span>左侧演示主题</span>
+              <input id="input-topic" type="text" placeholder="例如：核心功能演示与实战教程" />
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>左侧品牌标签（可留空）</span>
+                <input id="input-brand" type="text" placeholder="CastFrame" />
+              </label>
+              <label class="field field-sm">
+                <span>右侧版本号</span>
+                <input id="input-version" type="text" placeholder="v1.0" />
+              </label>
+            </div>
+            <label class="field">
+              <span>右侧补充标签（可选）</span>
+              <input id="input-sub-badge" type="text" placeholder="例如：新功能演示 / 直播中" />
+            </label>
+          </div>
+        </section>
+
+        <!-- 背景设置 -->
+        <section class="panel-section">
+          <h3>主题与背景画面</h3>
+          <div class="theme-mode-row">
+            <span class="theme-mode-label">界面磨砂外观</span>
+            <div class="segmented-control" id="theme-mode-switch">
+              <button type="button" class="seg-btn is-active" data-theme="dark">深色磨砂</button>
+              <button type="button" class="seg-btn" data-theme="light">浅色磨砂</button>
+            </div>
+          </div>
+          <div class="preset-group-label">深色主题</div>
+          <div class="preset-grid" id="preset-grid">
+            <button type="button" class="preset-chip" data-preset="obsidian" data-theme="dark">黑曜紫</button>
+            <button type="button" class="preset-chip" data-preset="midnight" data-theme="dark">深空蓝</button>
+            <button type="button" class="preset-chip" data-preset="aurora" data-theme="dark">极光靛</button>
+            <button type="button" class="preset-chip" data-preset="warm" data-theme="dark">暖墨金</button>
+            <button type="button" class="preset-chip" data-preset="matte" data-theme="dark">纯暗灰</button>
+          </div>
+          <div class="preset-group-label">亮色主题</div>
+          <div class="preset-grid" id="preset-grid-light">
+            <button type="button" class="preset-chip" data-preset="mist-violet" data-theme="light">晨雾紫</button>
+            <button type="button" class="preset-chip" data-preset="cream-paper" data-theme="light">奶油纸</button>
+            <button type="button" class="preset-chip" data-preset="sky-breeze" data-theme="light">晴空蓝</button>
+            <button type="button" class="preset-chip" data-preset="celadon-mint" data-theme="light">青瓷绿</button>
+            <button type="button" class="preset-chip" data-preset="pure-alabaster" data-theme="light">极简白</button>
+          </div>
+          <div class="btn-row">
+            <label class="btn btn-primary btn-sm file-btn">
+              选择自定义背景图
+              <input id="input-bg-file" type="file" accept="image/*" hidden />
+            </label>
+            <button id="clear-bg-btn" class="btn btn-ghost btn-sm" type="button">清除图片</button>
+          </div>
+          <label class="field">
+            <span>图片路径 / URL（OBS 同步推荐：右键图片「复制文件地址」直接粘贴）</span>
+            <div class="inline-input-row">
+              <input id="input-bg-url" type="text" placeholder="如：D:\壁纸\bg.jpg 或 ./bg.jpg 或 https://..." />
+              <button id="apply-bg-url-btn" class="btn btn-ghost btn-sm" type="button">应用</button>
+            </div>
+          </label>
+          <label class="field">
+            <div class="field-label-row">
+              <span>背景模糊度</span>
+              <span id="val-bg-blur" class="field-value">0px</span>
+            </div>
+            <input id="input-bg-blur" type="range" min="0" max="24" step="1" value="0" />
+          </label>
+          <label class="field">
+            <div class="field-label-row">
+              <span id="label-bg-dim">背景压暗遮罩</span>
+              <span id="val-bg-dim" class="field-value">22%</span>
+            </div>
+            <input id="input-bg-dim" type="range" min="0" max="75" step="1" value="22" />
+          </label>
+        </section>
+
+        <!-- 底部字幕空间 -->
+        <section class="panel-section">
+          <h3>底部字幕与辅助参考</h3>
+          <label class="field">
+            <div class="field-label-row">
+              <span>底部字幕预留高度</span>
+              <span id="val-subtitle-height" class="field-value">104px</span>
+            </div>
+            <input id="input-subtitle-height" type="range" min="0" max="200" step="2" value="104" />
+          </label>
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <input id="toggle-subtitle-scrim" type="checkbox" checked />
+              <span>底部字幕渐变托底（增强字幕可读性）</span>
+            </label>
+            <label class="toggle-item">
+              <input id="toggle-subtitle-guide" type="checkbox" />
+              <span>显示字幕安全区参考线（录制前请关闭）</span>
+            </label>
+            <label class="toggle-item">
+              <input id="toggle-empty-hint" type="checkbox" />
+              <span>显示各窗口镂空对齐信息（OBS 录制前请关闭）</span>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== TAB 4: OBS 导出 ==================== -->
+      <div class="tab-panel" data-tab-panel="obs">
+        <section class="panel-section">
+          <h3>一键导入 OBS（推荐工作流）</h3>
+          <p class="coord-tip">
+            在浏览器里排好版后，点击下方按钮复制<strong>自包含场景链接</strong>；在 OBS 添加「浏览器源」→ <strong>取消勾选本地文件</strong> → 粘贴链接（按当前画布分辨率设置宽高）即可。
+          </p>
+          <div class="btn-row">
+            <button id="copy-url-btn" class="btn btn-primary btn-sm" type="button">一键复制当前 OBS 场景链接</button>
+          </div>
+        </section>
+
+        <!-- OBS WebSocket v5 自动对齐 -->
+        <section class="panel-section">
+          <div class="section-header-row">
+            <h3>OBS WebSocket 自动对齐</h3>
+            <span id="obs-ws-status" class="obs-ws-status">未连接</span>
+          </div>
+          <p class="coord-tip">
+            在 OBS 顶部菜单打开「工具 → WebSocket 服务器设置」勾选开启（默认端口 <code>4455</code>），连接后可一键将 OBS 采集源自动对齐到各窗口镂空坐标。
+          </p>
+          <div class="field-row">
+            <label class="field">
+              <span>WebSocket 地址</span>
+              <input id="input-obs-ws-url" type="text" value="ws://127.0.0.1:4455" placeholder="ws://127.0.0.1:4455" />
+            </label>
+            <label class="field field-sm">
+              <span>密码（可选）</span>
+              <input id="input-obs-ws-pass" type="password" placeholder="无密码留空" />
+            </label>
+          </div>
+          <div class="btn-row">
+            <button id="obs-ws-connect-btn" class="btn btn-primary btn-sm" type="button">连接 OBS</button>
+            <button id="obs-ws-refresh-btn" class="btn btn-ghost btn-sm" type="button" hidden>刷新来源</button>
+            <button id="obs-align-all-btn" class="btn btn-ghost btn-sm" type="button" hidden>一键对齐全部</button>
+          </div>
+
+          <div id="obs-ws-connected-panel" class="stack-fields" hidden>
+            <div class="field-row">
+              <label class="field">
+                <span>目标 OBS 场景</span>
+                <select id="input-obs-scene"></select>
+              </label>
+              <label class="field field-sm">
+                <span>画面适配方式</span>
+                <select id="input-obs-bounds-type">
+                  <option value="OBS_BOUNDS_SCALE_INNER">等比适应(不裁)</option>
+                  <option value="OBS_BOUNDS_SCALE_OUTER">等比铺满(裁剪)</option>
+                  <option value="OBS_BOUNDS_STRETCH">拉伸铺满</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>演示台浏览器源（每个模板独立记住对应关系）</span>
+              <div class="inline-input-row">
+                <select id="input-obs-browser-source"></select>
+                <button id="obs-apply-binding-btn" class="btn btn-primary btn-sm" type="button" title="确认当前场景与浏览器源的对应关系，并立即推送刷新 OBS">应用</button>
+              </div>
+            </label>
+            <div id="obs-binding-hint" class="multi-select-tip">请核对目标场景与浏览器源后点击「应用」确认对应关系</div>
+            <label class="toggle-item">
+              <input id="toggle-obs-live-sync" type="checkbox" checked />
+              <span>确认对应关系后，修改/保存时自动无缝刷新 OBS</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h3 id="obs-coords-heading">OBS 透明镂空坐标（1920×1080）</h3>
+          <p class="coord-tip">
+            在 OBS 中将各个采集源放在本浏览器源<strong>下方</strong>；已连接 WebSocket 时可在下方为每个窗口绑定来源一键对齐，未连接时可手动复制坐标按 <kbd>Ctrl+E</kbd> 填入。
+          </p>
+          <div id="obs-coords-list" class="obs-coords-list"></div>
+          <div class="btn-row">
+            <button id="copy-all-coords-btn" class="btn btn-ghost btn-sm" type="button">复制全部窗口坐标</button>
+          </div>
+        </section>
+
+        <section class="panel-section panel-footer">
+          <button id="reset-all-btn" class="btn btn-danger btn-sm" type="button">重置为默认单屏模板</button>
+        </section>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./i18n.js"></script>
+  <script src="./stage.js"></script>
+</body>
+</html>
