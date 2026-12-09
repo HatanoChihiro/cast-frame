@@ -439,6 +439,12 @@
       btn.textContent = currentLang === 'en' ? '中' : 'EN';
       btn.title = currentLang === 'en' ? '切换为简体中文' : 'Switch to English';
     }
+    const ghBtn = document.getElementById('github-link-btn');
+    if (ghBtn) {
+      const ghLabel = currentLang === 'en' ? 'GitHub Repository & Support' : 'GitHub 仓库 / 支持与反馈';
+      ghBtn.title = ghLabel;
+      ghBtn.setAttribute('aria-label', ghLabel);
+    }
   }
 
   function setLang(lang) {
