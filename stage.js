@@ -26,6 +26,7 @@
   const STORAGE_KEY = 'wna-demo-stage-state-v2';
   const TEMPLATES_KEY = 'wna-demo-stage-templates-v1';
   const OBS_WS_CONFIG_KEY = 'wna-demo-stage-obs-ws-v1';
+  const TEMPLATE_OBS_BINDINGS_KEY = 'cast-frame-tpl-obs-bindings-v1';
   const IDB_NAME = 'wna-demo-stage-assets';
   const IDB_STORE = 'blobs';
   const IDB_BG_KEY = 'custom-bg-image';
@@ -391,6 +392,17 @@
     return {
       activeTemplateId: BUILTIN_TEMPLATES[0].id,
       orientation: 'landscape',
+      accentColor: '',
+      bgMode: 'preset',
+      bgSolidColor: '#121524',
+      bgGradStart: '#0f172a',
+      bgGradEnd: '#312e81',
+      bgGradAngle: 135,
+      bgPattern: 'none',
+      bgPatternOpacity: 14,
+      bgVignette: 0,
+      topBarStyle: 'glass',
+      topBarSize: 'md',
       showSubtitleGuide: false,
       showEmptyHint: false,
       ...cloneData(BUILTIN_TEMPLATES[0].snapshot),
@@ -421,9 +433,14 @@
   const cutoutHolesGroup = $('cutout-holes-group');
   const bgPresetBase = $('bg-preset-base');
   const bgPresetGlow = $('bg-preset-glow');
+  const bgCustomGrad = $('bg-custom-grad');
+  const bgCustomGradStop1 = $('bg-custom-grad-stop1');
+  const bgCustomGradStop2 = $('bg-custom-grad-stop2');
   const bgCustomImage = $('bg-custom-image');
+  const bgPatternOverlay = $('bg-pattern-overlay');
   const bgBlurNode = $('bg-blur-node');
   const bgDimOverlay = $('bg-dim-overlay');
+  const bgVignetteOverlay = $('bg-vignette-overlay');
   const subtitleScrim = $('subtitle-scrim');
 
   const topBar = $('top-bar');
@@ -490,7 +507,11 @@
   const valTitleOy = $('val-title-oy');
   const valTitleColor = $('val-title-color');
   const resetTitleColorBtn = $('reset-title-color-btn');
+  const titleColorSwatches = $('title-color-swatches');
   const inputTitleColor = $('input-title-color');
+  const inputTitleColorHex = $('input-title-color-hex');
+  const inputTitleOpacity = $('input-title-opacity');
+  const valTitleOpacity = $('val-title-opacity');
   const inputWinX = $('input-win-x');
   const inputWinY = $('input-win-y');
   const inputWinW = $('input-win-w');
@@ -505,8 +526,26 @@
   const valWinBorderWidth = $('val-win-border-width');
   const inputWinBorderStyle = $('input-win-border-style');
   const valWinBorderColor = $('val-win-border-color');
+  const winBorderModeSwitch = $('win-border-mode-switch');
+  const winBorderSolidPanel = $('win-border-solid-panel');
+  const winBorderGradientPanel = $('win-border-gradient-panel');
   const winBorderSwatches = $('win-border-swatches');
   const inputWinBorderColor = $('input-win-border-color');
+  const inputWinBorderColorHex = $('input-win-border-color-hex');
+  const winBorderGradPresets = $('win-border-grad-presets');
+  const winBorderGradColorsRow = $('win-border-grad-colors-row');
+  const inputWinBorderG1 = $('input-win-border-g1');
+  const inputWinBorderG1Hex = $('input-win-border-g1-hex');
+  const inputWinBorderG2 = $('input-win-border-g2');
+  const inputWinBorderG2Hex = $('input-win-border-g2-hex');
+  const fieldWinBorderGradAngle = $('field-win-border-grad-angle');
+  const inputWinBorderGradAngle = $('input-win-border-grad-angle');
+  const valWinBorderGradAngle = $('val-win-border-grad-angle');
+  const toggleWinBorderMarquee = $('toggle-win-border-marquee');
+  const toggleWinBorderRainbow = $('toggle-win-border-rainbow');
+  const fieldWinBorderMarqueeSpeed = $('field-win-border-marquee-speed');
+  const inputWinBorderMarqueeSpeed = $('input-win-border-marquee-speed');
+  const valWinBorderMarqueeSpeed = $('val-win-border-marquee-speed');
   const inputWinBorderOpacity = $('input-win-border-opacity');
   const valWinBorderOpacity = $('val-win-border-opacity');
   const inputWinBorderGlow = $('input-win-border-glow');
@@ -531,9 +570,34 @@
 
   // Tab 3: 外观
   const orientationSwitch = $('orientation-switch');
+  const valAccentColor = $('val-accent-color');
+  const accentColorSwatches = $('accent-color-swatches');
+  const inputAccentColor = $('input-accent-color');
+  const inputAccentColorHex = $('input-accent-color-hex');
+  const bgModeSwitch = $('bg-mode-switch');
+  const bgModePresetPanel = $('bg-mode-preset-panel');
+  const bgModeGradientPanel = $('bg-mode-gradient-panel');
+  const bgModeSolidPanel = $('bg-mode-solid-panel');
+  const inputBgGradStart = $('input-bg-grad-start');
+  const inputBgGradStartHex = $('input-bg-grad-start-hex');
+  const inputBgGradEnd = $('input-bg-grad-end');
+  const inputBgGradEndHex = $('input-bg-grad-end-hex');
+  const inputBgGradAngle = $('input-bg-grad-angle');
+  const valBgGradAngle = $('val-bg-grad-angle');
+  const inputBgSolidColor = $('input-bg-solid-color');
+  const inputBgSolidColorHex = $('input-bg-solid-color-hex');
+  const bgPatternSwitch = $('bg-pattern-switch');
+  const fieldBgPatternOpacity = $('field-bg-pattern-opacity');
+  const inputBgPatternOpacity = $('input-bg-pattern-opacity');
+  const valBgPatternOpacity = $('val-bg-pattern-opacity');
+  const inputBgVignette = $('input-bg-vignette');
+  const valBgVignette = $('val-bg-vignette');
+  const globalWindowStylePresets = $('global-window-style-presets');
   const toggleTopBar = $('toggle-top-bar');
   const topBarFields = $('top-bar-fields');
   const topbarAlignSwitch = $('topbar-align-switch');
+  const topbarStyleSwitch = $('topbar-style-switch');
+  const topbarSizeSwitch = $('topbar-size-switch');
   const inputTopic = $('input-topic');
   const inputBrand = $('input-brand');
   const inputVersion = $('input-version');
@@ -555,6 +619,13 @@
   const toggleSubtitleScrim = $('toggle-subtitle-scrim');
   const toggleSubtitleGuide = $('toggle-subtitle-guide');
   const toggleEmptyHint = $('toggle-empty-hint');
+
+  // 统一底栏
+  const footerGuidesPopover = $('footer-guides-popover');
+  const footerUndoBtn = $('footer-undo-btn');
+  const footerEditBtn = $('footer-edit-btn');
+  const footerGuidesBtn = $('footer-guides-btn');
+  const footerCopyUrlBtn = $('footer-copy-url-btn');
 
   // Tab 4: OBS
   const obsWsStatus = $('obs-ws-status');
@@ -588,8 +659,10 @@
   let obsCurrentScene = '';
   let obsSceneItems = [];
   let obsSceneItemsUnsupported = false;
+  let obsBrowserNames = [];
   let obsBrowserSourceName = '';
   let obsBindingConfirmed = false;
+  let templateObsBindings = {}; // { [templateId]: { obsSceneName, obsBrowserSourceName } }
   let obsBoundsType = 'OBS_BOUNDS_SCALE_INNER';
   let obsLiveSync = true;
   let obsAutoSyncTimer = null;
@@ -637,6 +710,21 @@
     const g = parseInt(clean.slice(2, 4), 16);
     const b = parseInt(clean.slice(4, 6), 16);
     return `rgba(${r}, ${g}, ${b}, ${clamp(alpha, 0, 1).toFixed(2)})`;
+  }
+
+  function normalizeHexColor(raw) {
+    let s = String(raw || '').trim().replace(/^#/, '');
+    if (/^[0-9a-fA-F]{3}$/.test(s)) {
+      s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
+    }
+    if (!/^[0-9a-fA-F]{6}$/.test(s)) return '';
+    return `#${s.toLowerCase()}`;
+  }
+
+  function getActiveTopBarHeight() {
+    if (state.topBarSize === 'sm') return 46;
+    if (state.topBarSize === 'lg') return 74;
+    return TOP_BAR_H;
   }
 
   function generateId(prefix) {
@@ -760,7 +848,7 @@
   function computeAutoFitRect(chromeStyle) {
     const hasTitlebar = chromeStyle === 'macos' || chromeStyle === 'windows';
     const chromeH = hasTitlebar ? CHROME_BAR_H : 0;
-    const mockupTop = state.showTopBar ? TOP_BAR_TOP + TOP_BAR_H + GAP_TOP_TO_MOCKUP : 36;
+    const mockupTop = state.showTopBar ? TOP_BAR_TOP + getActiveTopBarHeight() + GAP_TOP_TO_MOCKUP : 36;
     const availBottom = CANVAS_H - state.subtitleHeight - (state.subtitleHeight > 0 ? GAP_MOCKUP_TO_SUBTITLE : 36);
     const maxScreenH = Math.max(360, availBottom - mockupTop - chromeH);
     const maxScreenW = CANVAS_W - 144;
@@ -829,10 +917,18 @@
     'titleBold',
     'titleItalic',
     'titleColor',
+    'titleOpacity',
     'radius',
     'borderWidth',
     'borderStyle',
+    'borderColorMode',
     'borderColor',
+    'borderGradStart',
+    'borderGradEnd',
+    'borderGradAngle',
+    'borderMarquee',
+    'borderMarqueeRainbow',
+    'borderMarqueeSpeed',
     'borderOpacity',
     'borderGlow',
     'shadowEnabled',
@@ -890,10 +986,18 @@
       titleBold: raw.titleBold !== undefined ? Boolean(raw.titleBold) : true,
       titleItalic: Boolean(raw.titleItalic),
       titleColor: typeof raw.titleColor === 'string' ? raw.titleColor : '',
+      titleOpacity: Number.isFinite(Number(raw.titleOpacity)) ? clamp(Number(raw.titleOpacity), 10, 100) : 100,
       radius: Number.isFinite(Number(raw.radius)) ? clamp(Number(raw.radius), 0, 36) : DEFAULT_RADIUS,
       borderWidth: Number.isFinite(Number(raw.borderWidth)) ? clamp(Number(raw.borderWidth), 0, 10) : 1,
       borderStyle,
+      borderColorMode: raw.borderColorMode === 'gradient' ? 'gradient' : 'solid',
       borderColor: typeof raw.borderColor === 'string' ? raw.borderColor : '',
+      borderGradStart: normalizeHexColor(raw.borderGradStart) || '#a855f7',
+      borderGradEnd: normalizeHexColor(raw.borderGradEnd) || '#38bdf8',
+      borderGradAngle: Number.isFinite(Number(raw.borderGradAngle)) ? clamp(Number(raw.borderGradAngle), 0, 360) : 135,
+      borderMarquee: Boolean(raw.borderMarquee),
+      borderMarqueeRainbow: Boolean(raw.borderMarqueeRainbow),
+      borderMarqueeSpeed: Number.isFinite(Number(raw.borderMarqueeSpeed)) ? clamp(Number(raw.borderMarqueeSpeed), 1, 12) : 4,
       borderOpacity: Number.isFinite(Number(raw.borderOpacity)) ? clamp(Number(raw.borderOpacity), 10, 100) : 100,
       borderGlow: Number.isFinite(Number(raw.borderGlow)) ? clamp(Number(raw.borderGlow), 0, 32) : 0,
       shadowEnabled: raw.shadowEnabled !== undefined ? Boolean(raw.shadowEnabled) : true,
@@ -951,6 +1055,7 @@
     if (undoStack.length > MAX_UNDO_STEPS) {
       undoStack.shift();
     }
+    syncFooterUI();
   }
 
   function performUndo() {
@@ -1027,8 +1132,24 @@
       orientation: normalizeOrientation(state.orientation),
       obsSceneName: state.obsSceneName || '',
       obsBrowserSourceName: state.obsBrowserSourceName || '',
+      accentColor: state.accentColor || '',
+      bgMode: state.bgMode === 'gradient' || state.bgMode === 'solid' ? state.bgMode : 'preset',
+      bgSolidColor: state.bgSolidColor || '#121524',
+      bgGradStart: state.bgGradStart || '#0f172a',
+      bgGradEnd: state.bgGradEnd || '#312e81',
+      bgGradAngle: Number.isFinite(Number(state.bgGradAngle)) ? clamp(Number(state.bgGradAngle), 0, 360) : 135,
+      bgPattern:
+        state.bgPattern === 'grid' || state.bgPattern === 'dots' || state.bgPattern === 'diagonal'
+          ? state.bgPattern
+          : 'none',
+      bgPatternOpacity: Number.isFinite(Number(state.bgPatternOpacity))
+        ? clamp(Number(state.bgPatternOpacity), 4, 50)
+        : 14,
+      bgVignette: Number.isFinite(Number(state.bgVignette)) ? clamp(Number(state.bgVignette), 0, 80) : 0,
       showTopBar: state.showTopBar,
       topBarAlign: state.topBarAlign,
+      topBarStyle: state.topBarStyle === 'solid' || state.topBarStyle === 'minimal' ? state.topBarStyle : 'glass',
+      topBarSize: state.topBarSize === 'sm' || state.topBarSize === 'lg' ? state.topBarSize : 'md',
       topic: state.topic,
       brand: state.brand,
       version: state.version,
@@ -1044,34 +1165,74 @@
     };
   }
 
+  function getTemplateObsBinding(tpl) {
+    const stored = (tpl && tpl.id && templateObsBindings[tpl.id]) || {};
+    const snap = (tpl && tpl.snapshot) || {};
+    return {
+      obsSceneName: snap.obsSceneName || stored.obsSceneName || '',
+      obsBrowserSourceName: snap.obsBrowserSourceName || stored.obsBrowserSourceName || '',
+    };
+  }
+
+  function saveTemplateObsBinding(tplId, sceneName, browserSourceName) {
+    if (!tplId) return;
+    templateObsBindings[tplId] = {
+      obsSceneName: sceneName || '',
+      obsBrowserSourceName: browserSourceName || '',
+    };
+    try {
+      localStorage.setItem(TEMPLATE_OBS_BINDINGS_KEY, JSON.stringify(templateObsBindings));
+    } catch {
+      // ignore
+    }
+    const customTpl = customTemplates.find((t) => t.id === tplId);
+    if (customTpl && customTpl.snapshot) {
+      customTpl.snapshot.obsSceneName = sceneName || '';
+      customTpl.snapshot.obsBrowserSourceName = browserSourceName || '';
+      saveCustomTemplates();
+    }
+  }
+
   async function applyTemplate(tpl, silent = false) {
     if (!tpl || !tpl.snapshot) return;
     const snap = cloneData(tpl.snapshot);
+    const binding = getTemplateObsBinding(tpl);
     const normalizedWindows =
       Array.isArray(snap.windows) && snap.windows.length
         ? snap.windows.map(normalizeWindow)
         : cloneData(BUILTIN_TEMPLATES[0].snapshot.windows);
 
     state = {
-      ...state,
+      ...makeDefaultState(),
+      showSubtitleGuide: state.showSubtitleGuide,
+      showEmptyHint: state.showEmptyHint,
       orientation: normalizeOrientation(snap.orientation),
-      obsSceneName: snap.obsSceneName || '',
-      obsBrowserSourceName: snap.obsBrowserSourceName || '',
       ...snap,
+      obsSceneName: binding.obsSceneName,
+      obsBrowserSourceName: binding.obsBrowserSourceName,
       windows: normalizedWindows,
       activeTemplateId: tpl.id,
     };
     selectSingleWindow(state.windows[0] ? state.windows[0].id : '');
-    // 切换模板时暂停自动推送，避免把新模板误写到旧浏览器源；先按模板记录恢复下拉项，待用户点击「应用」确认
-    obsBindingConfirmed = false;
     clearTimeout(obsAutoSyncTimer);
+
+    // 切换模板时按该模板保存的「模板 -> OBS 场景 -> 浏览器源」绑定关系自动切换
     if (obsConnected) {
-      if (state.obsSceneName && obsScenes.includes(state.obsSceneName)) {
-        obsCurrentScene = state.obsSceneName;
+      const hasValidScene = Boolean(binding.obsSceneName && obsScenes.includes(binding.obsSceneName));
+      if (hasValidScene) {
+        obsCurrentScene = binding.obsSceneName;
         inputObsScene.value = obsCurrentScene;
       }
-      obsBrowserSourceName = state.obsBrowserSourceName || '';
-      void refreshObsSceneItems();
+      obsBrowserSourceName = binding.obsBrowserSourceName || '';
+      await refreshObsSceneItems(true);
+
+      const hasValidBrowser = Boolean(
+        binding.obsBrowserSourceName && obsBrowserNames.includes(binding.obsBrowserSourceName)
+      );
+      obsBindingConfirmed = hasValidBrowser || (hasValidScene && !binding.obsBrowserSourceName);
+      updateObsBindingHint();
+    } else {
+      obsBindingConfirmed = false;
     }
     syncCanvasDimensions();
 
@@ -1085,10 +1246,23 @@
       }
     }
 
-    saveState();
+    // 直接保存本地状态，不因切换浏览模板而盲目覆盖 OBS（修改或点应用时才会同步）
+    if (!isEmbeddedUrlConfig) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // ignore
+      }
+    }
     syncAllUI();
     render();
-    if (!silent) showToast(`已切换模板：${tpl.name}`);
+    if (!silent) {
+      if (obsConnected && obsBindingConfirmed && obsBrowserSourceName) {
+        showToast(`已切换模板：${tpl.name}（自动绑定 → ${obsBrowserSourceName}）`);
+      } else {
+        showToast(`已切换模板：${tpl.name}`);
+      }
+    }
   }
 
   function loadInitialState() {
@@ -1221,7 +1395,7 @@
     bgSvg.setAttribute('viewBox', `0 0 ${CANVAS_W} ${CANVAS_H}`);
     bgSvg.style.width = `${CANVAS_W}px`;
     bgSvg.style.height = `${CANVAS_H}px`;
-    [maskBgRect, bgPresetBase, bgPresetGlow, bgCustomImage, bgDimOverlay].forEach((el) => {
+    [maskBgRect, bgPresetBase, bgPresetGlow, bgCustomImage, bgPatternOverlay, bgDimOverlay, bgVignetteOverlay].forEach((el) => {
       if (!el) return;
       el.setAttribute('width', String(CANVAS_W));
       el.setAttribute('height', String(CANVAS_H));
@@ -1271,6 +1445,7 @@
         </div>
       </div>
       <div class="mockup-screen-border"></div>
+      <div class="mockup-gradient-border" aria-hidden="true"></div>
       <div class="mockup-floating-title"></div>
       <div class="mockup-edit-tag"></div>
       <div class="resize-handle" data-dir="nw"></div>
@@ -1310,6 +1485,24 @@
     const isLight = state.theme === 'light';
     stageCanvas.classList.toggle('theme-light', isLight);
 
+    // 0. 品牌强调色联动
+    const accentHex = normalizeHexColor(state.accentColor);
+    if (accentHex) {
+      stageCanvas.style.setProperty('--stage-accent', accentHex);
+      stageCanvas.style.setProperty('--stage-accent-soft', hexToRgba(accentHex, isLight ? 0.14 : 0.2));
+      stageCanvas.style.setProperty('--stage-accent-border', hexToRgba(accentHex, isLight ? 0.36 : 0.48));
+      stageCanvas.style.setProperty('--stage-accent-glow', hexToRgba(accentHex, 0.72));
+      stageCanvas.style.setProperty('--stage-accent-text', isLight ? accentHex : '#f8fafc');
+      stageCanvas.style.setProperty('--stage-accent-badge-bg', hexToRgba(accentHex, isLight ? 0.16 : 0.28));
+    } else {
+      stageCanvas.style.removeProperty('--stage-accent');
+      stageCanvas.style.removeProperty('--stage-accent-soft');
+      stageCanvas.style.removeProperty('--stage-accent-border');
+      stageCanvas.style.removeProperty('--stage-accent-glow');
+      stageCanvas.style.removeProperty('--stage-accent-text');
+      stageCanvas.style.removeProperty('--stage-accent-badge-bg');
+    }
+
     // 1. 计算所有窗口几何
     const resolvedList = state.windows.map((win, index) => ({
       win,
@@ -1317,8 +1510,11 @@
       metrics: resolveWindowMetrics(win),
     }));
 
-    // 2. 顶部标题栏定位与内容
+    // 2. 顶部标题栏定位、样式与内容
     topBar.hidden = !state.showTopBar;
+    const tbStyle = state.topBarStyle === 'solid' || state.topBarStyle === 'minimal' ? state.topBarStyle : 'glass';
+    const tbSize = state.topBarSize === 'sm' || state.topBarSize === 'lg' ? state.topBarSize : 'md';
+    topBar.className = `top-bar topbar-${tbStyle} topbar-${tbSize}`;
     if (state.showTopBar) {
       if (state.topBarAlign === 'auto' && resolvedList.length === 1) {
         topBar.style.left = `${resolvedList[0].metrics.frameX}px`;
@@ -1399,9 +1595,13 @@
 
       const isPrimarySel = win.id === selectedWindowId;
       const isMultiSel = !isPrimarySel && selectedWindowIds.has(win.id);
+      const bw = Number.isFinite(Number(win.borderWidth)) ? clamp(Number(win.borderWidth), 0, 10) : 1;
+      const isGradBorder = win.borderColorMode === 'gradient' && bw > 0;
+      const isMarquee = isGradBorder && Boolean(win.borderMarquee);
+
       frameEl.className = `mockup-frame style-${win.chromeStyle}${
         isPrimarySel ? ' is-selected' : isMultiSel ? ' is-multi-selected' : ''
-      }`;
+      }${isGradBorder ? ' has-gradient-border' : ''}${isMarquee ? ' is-marquee' : ''}`;
       frameEl.style.left = `${metrics.frameX}px`;
       frameEl.style.top = `${metrics.frameY}px`;
       frameEl.style.width = `${metrics.frameW}px`;
@@ -1409,14 +1609,32 @@
       frameEl.style.setProperty('--win-radius', `${metrics.radius}px`);
 
       // 窗口边框与阴影自定义属性
-      const bw = Number.isFinite(Number(win.borderWidth)) ? clamp(Number(win.borderWidth), 0, 10) : 1;
       const bStyle = win.borderStyle === 'dashed' || win.borderStyle === 'double' ? win.borderStyle : 'solid';
       const bOpacity = Number.isFinite(Number(win.borderOpacity)) ? clamp(Number(win.borderOpacity), 10, 100) / 100 : 1;
       const bGlow = Number.isFinite(Number(win.borderGlow)) ? clamp(Number(win.borderGlow), 0, 32) : 0;
       const shadowOn = win.shadowEnabled !== false;
+      const g1 = normalizeHexColor(win.borderGradStart) || '#a855f7';
+      const g2 = normalizeHexColor(win.borderGradEnd) || '#38bdf8';
+      const gAngle = Number.isFinite(Number(win.borderGradAngle)) ? clamp(Number(win.borderGradAngle), 0, 360) : 135;
+      const isRainbow = Boolean(win.borderMarqueeRainbow);
+      const mSpeed = Number.isFinite(Number(win.borderMarqueeSpeed)) ? clamp(Number(win.borderMarqueeSpeed), 1, 12) : 4;
 
       frameEl.style.setProperty('--win-border-width', `${bw}px`);
       frameEl.style.setProperty('--win-border-style', bStyle);
+      frameEl.style.setProperty('--win-border-opacity', bOpacity.toFixed(2));
+      if (isGradBorder) {
+        const diag = Math.ceil(Math.hypot(metrics.frameW, metrics.frameH)) + 40;
+        frameEl.style.setProperty('--win-diag', `${diag}px`);
+        const staticGrad = isRainbow
+          ? `linear-gradient(${gAngle}deg, #ff4d6d, #fbbf24, #34d399, #38bdf8, #a855f7)`
+          : `linear-gradient(${gAngle}deg, ${g1}, ${g2})`;
+        const marqueeGrad = isRainbow
+          ? 'conic-gradient(from 0deg, #ff4d6d, #fbbf24, #34d399, #38bdf8, #a855f7, #ff4d6d)'
+          : `conic-gradient(from 0deg, ${g1}, ${g2}, ${g1})`;
+        frameEl.style.setProperty('--win-border-grad', staticGrad);
+        frameEl.style.setProperty('--win-border-marquee-grad', marqueeGrad);
+        frameEl.style.setProperty('--win-marquee-speed', `${mSpeed}s`);
+      }
       if (win.borderColor) {
         const rgba = hexToRgba(win.borderColor, bOpacity);
         if (rgba) frameEl.style.setProperty('--win-border-color', rgba);
@@ -1440,7 +1658,7 @@
         );
       }
       if (bGlow > 0) {
-        const glowHex = win.borderColor || '#8b6eff';
+        const glowHex = isGradBorder ? g1 : win.borderColor || '#8b6eff';
         const glowRgba = hexToRgba(glowHex, Math.min(0.85, bOpacity * 0.72));
         if (glowRgba) shadowParts.push(`0 0 ${bGlow}px ${glowRgba}`);
       }
@@ -1476,13 +1694,15 @@
         floatTitleEl.style.setProperty('--title-ox', `${ox}px`);
         floatTitleEl.style.setProperty('--title-oy', `${oy}px`);
 
-        if (win.titleColor) {
-          floatTitleEl.style.setProperty('--title-color', win.titleColor);
-        } else if (win.borderColor) {
-          floatTitleEl.style.setProperty('--title-color', win.borderColor);
-        } else {
-          floatTitleEl.style.setProperty('--title-color', isLight ? '#0f172a' : '#f8fafc');
-        }
+        const resolvedTitleHex =
+          normalizeHexColor(win.titleColor) ||
+          (isGradBorder ? g1 : normalizeHexColor(win.borderColor)) ||
+          (isLight ? '#0f172a' : '#f8fafc');
+        const tOpacity = Number.isFinite(Number(win.titleOpacity))
+          ? clamp(Number(win.titleOpacity), 10, 100) / 100
+          : 1;
+        const resolvedTitleColor = hexToRgba(resolvedTitleHex, tOpacity) || resolvedTitleHex;
+        floatTitleEl.style.setProperty('--title-color', resolvedTitleColor);
       }
 
       const borderEl = frameEl.querySelector('.mockup-screen-border');
@@ -1549,13 +1769,35 @@
       }
     }
 
-    // 5. 背景预设与自定义图片
-    bgPresetBase.setAttribute('fill', `url(#preset-${state.preset})`);
-    if (NO_GLOW_PRESETS.has(state.preset)) {
+    // 5. 背景预设 / 自定义渐变 / 纯色与自定义图片
+    const bgMode = state.bgMode === 'gradient' || state.bgMode === 'solid' ? state.bgMode : 'preset';
+    if (bgMode === 'solid') {
+      const solidHex = normalizeHexColor(state.bgSolidColor) || '#121524';
+      bgPresetBase.setAttribute('fill', solidHex);
+      bgPresetGlow.setAttribute('visibility', 'hidden');
+    } else if (bgMode === 'gradient') {
+      const gStart = normalizeHexColor(state.bgGradStart) || '#0f172a';
+      const gEnd = normalizeHexColor(state.bgGradEnd) || '#312e81';
+      const angleDeg = Number.isFinite(Number(state.bgGradAngle)) ? clamp(Number(state.bgGradAngle), 0, 360) : 135;
+      const rad = ((angleDeg - 90) * Math.PI) / 180;
+      const dx = Math.cos(rad) * 50;
+      const dy = Math.sin(rad) * 50;
+      bgCustomGrad.setAttribute('x1', `${(50 - dx).toFixed(1)}%`);
+      bgCustomGrad.setAttribute('y1', `${(50 - dy).toFixed(1)}%`);
+      bgCustomGrad.setAttribute('x2', `${(50 + dx).toFixed(1)}%`);
+      bgCustomGrad.setAttribute('y2', `${(50 + dy).toFixed(1)}%`);
+      bgCustomGradStop1.setAttribute('stop-color', gStart);
+      bgCustomGradStop2.setAttribute('stop-color', gEnd);
+      bgPresetBase.setAttribute('fill', 'url(#bg-custom-grad)');
       bgPresetGlow.setAttribute('visibility', 'hidden');
     } else {
-      bgPresetGlow.setAttribute('visibility', 'visible');
-      bgPresetGlow.setAttribute('fill', `url(#preset-${state.preset}-glow)`);
+      bgPresetBase.setAttribute('fill', `url(#preset-${state.preset})`);
+      if (NO_GLOW_PRESETS.has(state.preset)) {
+        bgPresetGlow.setAttribute('visibility', 'hidden');
+      } else {
+        bgPresetGlow.setAttribute('visibility', 'visible');
+        bgPresetGlow.setAttribute('fill', `url(#preset-${state.preset}-glow)`);
+      }
     }
 
     const activeImageHref = normalizeBgUrl(state.bgUrl) || customBgObjectUrl;
@@ -1576,9 +1818,32 @@
       bgCustomImage.removeAttribute('filter');
     }
 
+    // 背景纹理叠加
+    const pat = state.bgPattern === 'grid' || state.bgPattern === 'dots' || state.bgPattern === 'diagonal' ? state.bgPattern : 'none';
+    const patOpacity = Number.isFinite(Number(state.bgPatternOpacity)) ? clamp(Number(state.bgPatternOpacity), 4, 50) : 14;
+    if (pat !== 'none') {
+      bgPatternOverlay.setAttribute('fill', `url(#bg-pattern-${pat})`);
+      bgPatternOverlay.setAttribute('opacity', (patOpacity / 100).toFixed(2));
+      bgPatternOverlay.setAttribute('visibility', 'visible');
+      bgSvg.style.color = isLight ? '#0f172a' : '#ffffff';
+    } else {
+      bgPatternOverlay.setAttribute('visibility', 'hidden');
+      bgPatternOverlay.setAttribute('opacity', '0');
+    }
+
     bgDimOverlay.setAttribute('fill', isLight ? '#ffffff' : '#06080f');
     bgDimOverlay.setAttribute('opacity', (state.bgDim / 100).toFixed(2));
     labelBgDim.textContent = isLight ? '背景柔白遮罩' : '背景压暗遮罩';
+
+    // 画布暗角
+    const vig = Number.isFinite(Number(state.bgVignette)) ? clamp(Number(state.bgVignette), 0, 80) : 0;
+    if (vig > 0) {
+      bgVignetteOverlay.setAttribute('visibility', 'visible');
+      bgVignetteOverlay.setAttribute('opacity', (vig / 100).toFixed(2));
+    } else {
+      bgVignetteOverlay.setAttribute('visibility', 'hidden');
+      bgVignetteOverlay.setAttribute('opacity', '0');
+    }
 
     // 6. 底部字幕托底与参考线
     const scrimH = state.subtitleHeight > 0 ? Math.max(120, state.subtitleHeight + 56) : 120;
@@ -1601,6 +1866,7 @@
     valBgBlur.textContent = `${state.bgBlur}px`;
     valBgDim.textContent = `${state.bgDim}%`;
     valSubtitleHeight.textContent = `${state.subtitleHeight}px`;
+    syncFooterUI();
     if (!opts.skipObsList && window.CastFrameI18n) {
       window.CastFrameI18n.apply();
     }
@@ -1698,8 +1964,23 @@
       valTitleOx.textContent = `${ox}px`;
       inputTitleOy.value = String(oy);
       valTitleOy.textContent = `${oy}px`;
-      valTitleColor.textContent = win.titleColor ? win.titleColor.toUpperCase() : '跟随边框';
-      inputTitleColor.value = win.titleColor || win.borderColor || '#f5edb6';
+      const tColor = normalizeHexColor(win.titleColor);
+      const inheritedHex =
+        (win.borderColorMode === 'gradient'
+          ? normalizeHexColor(win.borderGradStart) || '#a855f7'
+          : normalizeHexColor(win.borderColor)) || (state.theme === 'light' ? '#0f172a' : '#f8fafc');
+      const tOpacity = Number.isFinite(Number(win.titleOpacity)) ? clamp(Number(win.titleOpacity), 10, 100) : 100;
+      valTitleColor.textContent = tColor ? tColor.toUpperCase() : `跟随边框 (${inheritedHex.toUpperCase()})`;
+      inputTitleColor.value = tColor || inheritedHex;
+      if (document.activeElement !== inputTitleColorHex) {
+        inputTitleColorHex.value = tColor ? tColor.toUpperCase() : '';
+        inputTitleColorHex.placeholder = inheritedHex.toUpperCase();
+      }
+      titleColorSwatches.querySelectorAll('.swatch-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', (btn.dataset.color || '').toLowerCase() === tColor.toLowerCase());
+      });
+      inputTitleOpacity.value = String(tOpacity);
+      valTitleOpacity.textContent = `${tOpacity}%`;
     }
 
     inputWinX.value = String(m.screenX);
@@ -1711,7 +1992,14 @@
 
     const bw = Number.isFinite(Number(win.borderWidth)) ? clamp(Number(win.borderWidth), 0, 10) : 1;
     const bStyle = win.borderStyle === 'dashed' || win.borderStyle === 'double' ? win.borderStyle : 'solid';
+    const bMode = win.borderColorMode === 'gradient' ? 'gradient' : 'solid';
     const bColor = win.borderColor || '';
+    const g1 = normalizeHexColor(win.borderGradStart) || '#a855f7';
+    const g2 = normalizeHexColor(win.borderGradEnd) || '#38bdf8';
+    const gAngle = Number.isFinite(Number(win.borderGradAngle)) ? clamp(Number(win.borderGradAngle), 0, 360) : 135;
+    const isMarquee = Boolean(win.borderMarquee);
+    const isRainbow = Boolean(win.borderMarqueeRainbow);
+    const mSpeed = Number.isFinite(Number(win.borderMarqueeSpeed)) ? clamp(Number(win.borderMarqueeSpeed), 1, 12) : 4;
     const bOpacity = Number.isFinite(Number(win.borderOpacity)) ? clamp(Number(win.borderOpacity), 10, 100) : 100;
     const bGlow = Number.isFinite(Number(win.borderGlow)) ? clamp(Number(win.borderGlow), 0, 32) : 0;
 
@@ -1719,10 +2007,47 @@
     inputWinBorderWidth.value = String(bw);
     valWinBorderWidth.textContent = bw === 0 ? '无' : `${bw}px`;
     inputWinBorderStyle.value = bStyle;
+    inputWinBorderStyle.disabled = bMode === 'gradient';
+
+    winBorderModeSwitch.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.borderMode === bMode);
+    });
+    winBorderSolidPanel.hidden = bMode !== 'solid';
+    winBorderGradientPanel.hidden = bMode !== 'gradient';
+
     valWinBorderColor.textContent = bColor ? bColor.toUpperCase() : '跟随主题';
     if (bColor) inputWinBorderColor.value = bColor;
+    if (document.activeElement !== inputWinBorderColorHex) {
+      inputWinBorderColorHex.value = bColor ? bColor.toUpperCase() : '';
+    }
     winBorderSwatches.querySelectorAll('.swatch-btn').forEach((btn) => {
       btn.classList.toggle('is-active', (btn.dataset.color || '').toLowerCase() === bColor.toLowerCase());
+    });
+
+    inputWinBorderG1.value = g1;
+    if (document.activeElement !== inputWinBorderG1Hex) inputWinBorderG1Hex.value = g1.toUpperCase();
+    inputWinBorderG2.value = g2;
+    if (document.activeElement !== inputWinBorderG2Hex) inputWinBorderG2Hex.value = g2.toUpperCase();
+    winBorderGradColorsRow.style.opacity = isRainbow ? '0.45' : '1';
+    inputWinBorderGradAngle.value = String(gAngle);
+    valWinBorderGradAngle.textContent = `${gAngle}°`;
+    fieldWinBorderGradAngle.hidden = isMarquee;
+    toggleWinBorderMarquee.checked = isMarquee;
+    toggleWinBorderRainbow.checked = isRainbow;
+    fieldWinBorderMarqueeSpeed.hidden = !isMarquee;
+    inputWinBorderMarqueeSpeed.value = String(mSpeed);
+    valWinBorderMarqueeSpeed.textContent = `${mSpeed.toFixed(1)}s`;
+    winBorderGradPresets.querySelectorAll('.swatch-btn').forEach((btn) => {
+      if (btn.dataset.rainbow === '1') {
+        btn.classList.toggle('is-active', isRainbow);
+      } else {
+        btn.classList.toggle(
+          'is-active',
+          !isRainbow &&
+            (btn.dataset.g1 || '').toLowerCase() === g1.toLowerCase() &&
+            (btn.dataset.g2 || '').toLowerCase() === g2.toLowerCase()
+        );
+      }
     });
     inputWinBorderOpacity.value = String(bOpacity);
     valWinBorderOpacity.textContent = `${bOpacity}%`;
@@ -1837,7 +2162,7 @@
     if (!customTemplates.length) {
       customTemplateList.innerHTML = `
         <div class="template-empty">
-          还没有保存的自定义模板。<br/>调整好窗口布局与风格后，在上方输入名称点击「另存为新模板」即可随时复用。
+          还没有保存的自定义模板。<br/>调整好布局与外观后，在顶部快捷栏输入名称点击「另存模板」即可随时复用。
         </div>
       `;
       return;
@@ -1867,16 +2192,86 @@
     });
   }
 
+  function syncFooterUI() {
+    if (footerUndoBtn) {
+      footerUndoBtn.disabled = undoStack.length === 0;
+    }
+    if (footerEditBtn) {
+      footerEditBtn.classList.toggle('is-active', editMode);
+    }
+    if (footerGuidesBtn) {
+      footerGuidesBtn.classList.toggle('is-active', Boolean(state.showSubtitleGuide || state.showEmptyHint));
+    }
+  }
+
   function syncAppearanceInputs() {
     const curOrientation = normalizeOrientation(state.orientation);
     orientationSwitch.querySelectorAll('.seg-btn').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.orientation === curOrientation);
     });
+
+    // 品牌强调色
+    const accentHex = normalizeHexColor(state.accentColor);
+    valAccentColor.textContent = accentHex ? accentHex.toUpperCase() : '默认紫';
+    inputAccentColor.value = accentHex || '#8b6eff';
+    if (document.activeElement !== inputAccentColorHex) {
+      inputAccentColorHex.value = accentHex ? accentHex.toUpperCase() : '';
+    }
+    accentColorSwatches.querySelectorAll('.swatch-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', (btn.dataset.color || '').toLowerCase() === accentHex.toLowerCase());
+    });
+
+    // 背景模式与纹理/暗角
+    const bgMode = state.bgMode === 'gradient' || state.bgMode === 'solid' ? state.bgMode : 'preset';
+    bgModeSwitch.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.bgMode === bgMode);
+    });
+    bgModePresetPanel.hidden = bgMode !== 'preset';
+    bgModeGradientPanel.hidden = bgMode !== 'gradient';
+    bgModeSolidPanel.hidden = bgMode !== 'solid';
+
+    const gStart = normalizeHexColor(state.bgGradStart) || '#0f172a';
+    const gEnd = normalizeHexColor(state.bgGradEnd) || '#312e81';
+    const gAngle = Number.isFinite(Number(state.bgGradAngle)) ? clamp(Number(state.bgGradAngle), 0, 360) : 135;
+    inputBgGradStart.value = gStart;
+    if (document.activeElement !== inputBgGradStartHex) inputBgGradStartHex.value = gStart.toUpperCase();
+    inputBgGradEnd.value = gEnd;
+    if (document.activeElement !== inputBgGradEndHex) inputBgGradEndHex.value = gEnd.toUpperCase();
+    inputBgGradAngle.value = String(gAngle);
+    valBgGradAngle.textContent = `${gAngle}°`;
+
+    const solidHex = normalizeHexColor(state.bgSolidColor) || '#121524';
+    inputBgSolidColor.value = solidHex;
+    if (document.activeElement !== inputBgSolidColorHex) inputBgSolidColorHex.value = solidHex.toUpperCase();
+
+    const pat = state.bgPattern === 'grid' || state.bgPattern === 'dots' || state.bgPattern === 'diagonal' ? state.bgPattern : 'none';
+    bgPatternSwitch.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.pattern === pat);
+    });
+    const patOp = Number.isFinite(Number(state.bgPatternOpacity)) ? clamp(Number(state.bgPatternOpacity), 4, 50) : 14;
+    inputBgPatternOpacity.value = String(patOp);
+    valBgPatternOpacity.textContent = `${patOp}%`;
+    fieldBgPatternOpacity.style.opacity = pat === 'none' ? '0.45' : '1';
+    inputBgPatternOpacity.disabled = pat === 'none';
+
+    const vig = Number.isFinite(Number(state.bgVignette)) ? clamp(Number(state.bgVignette), 0, 80) : 0;
+    inputBgVignette.value = String(vig);
+    valBgVignette.textContent = `${vig}%`;
+
     toggleTopBar.checked = state.showTopBar;
     topBarFields.hidden = !state.showTopBar;
     topbarAlignSwitch.querySelectorAll('.seg-btn').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.align === state.topBarAlign);
     });
+    const tbStyle = state.topBarStyle === 'solid' || state.topBarStyle === 'minimal' ? state.topBarStyle : 'glass';
+    topbarStyleSwitch.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.topbarStyle === tbStyle);
+    });
+    const tbSize = state.topBarSize === 'sm' || state.topBarSize === 'lg' ? state.topBarSize : 'md';
+    topbarSizeSwitch.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.topbarSize === tbSize);
+    });
+
     inputTopic.value = state.topic;
     inputBrand.value = state.brand;
     inputVersion.value = state.version;
@@ -1899,6 +2294,7 @@
     document.querySelectorAll('.preset-chip').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.preset === state.preset);
     });
+    syncFooterUI();
   }
 
   function syncAllUI() {
@@ -2693,6 +3089,10 @@
       inputTplName.focus();
       return;
     }
+    if (obsConnected) {
+      state.obsSceneName = inputObsScene.value || obsCurrentScene || state.obsSceneName || '';
+      state.obsBrowserSourceName = inputObsBrowserSource.value || obsBrowserSourceName || state.obsBrowserSourceName || '';
+    }
     const category = inputTplCategory.value || '自定义';
     const id = generateId('tpl');
     const newTpl = {
@@ -2714,6 +3114,7 @@
 
     customTemplates.unshift(newTpl);
     saveCustomTemplates();
+    saveTemplateObsBinding(id, state.obsSceneName, state.obsBrowserSourceName);
     state.activeTemplateId = id;
     saveState();
     inputTplName.value = '';
@@ -2724,6 +3125,10 @@
   async function overwriteCurrentTemplate() {
     const tpl = customTemplates.find((t) => t.id === state.activeTemplateId);
     if (!tpl) return;
+    if (obsConnected) {
+      state.obsSceneName = inputObsScene.value || obsCurrentScene || state.obsSceneName || '';
+      state.obsBrowserSourceName = inputObsBrowserSource.value || obsBrowserSourceName || state.obsBrowserSourceName || '';
+    }
     tpl.snapshot = extractSnapshotFromState();
     if (inputTplName.value.trim()) tpl.name = inputTplName.value.trim();
     tpl.category = inputTplCategory.value || tpl.category;
@@ -2737,6 +3142,7 @@
     }
 
     saveCustomTemplates();
+    saveTemplateObsBinding(tpl.id, state.obsSceneName, state.obsBrowserSourceName);
     renderTemplateLists();
     scheduleObsAutoSync();
     showToast(`已覆盖保存模板：${tpl.name}`);
@@ -3171,8 +3577,49 @@
   inputTitleOy.addEventListener('input', (e) => {
     updateSelectedWindow({ titleOffsetY: Number(e.target.value) }, false);
   });
+  function bindHexColorInput(inputEl, onApply, allowEmpty = false) {
+    inputEl.addEventListener('input', (e) => {
+      const raw = e.target.value.trim();
+      if (!raw && allowEmpty) {
+        onApply('');
+        return;
+      }
+      if (/^#?[0-9a-fA-F]{6}$/.test(raw)) {
+        const hex = normalizeHexColor(raw);
+        if (hex) onApply(hex);
+      }
+    });
+    inputEl.addEventListener('change', (e) => {
+      const raw = e.target.value.trim();
+      if (!raw && allowEmpty) {
+        onApply('');
+        return;
+      }
+      const hex = normalizeHexColor(raw);
+      if (hex) {
+        e.target.value = hex.toUpperCase();
+        onApply(hex);
+      } else {
+        syncAllUI();
+      }
+    });
+  }
+
+  titleColorSwatches.addEventListener('click', (e) => {
+    const btn = e.target.closest('.swatch-btn');
+    if (!btn) return;
+    updateSelectedWindow({ titleColor: btn.dataset.color || '' }, false);
+  });
   inputTitleColor.addEventListener('input', (e) => {
     updateSelectedWindow({ titleColor: e.target.value }, false);
+  });
+  bindHexColorInput(
+    inputTitleColorHex,
+    (hex) => updateSelectedWindow({ titleColor: hex }, false),
+    true
+  );
+  inputTitleOpacity.addEventListener('input', (e) => {
+    updateSelectedWindow({ titleOpacity: Number(e.target.value) }, false);
   });
   resetTitleColorBtn.addEventListener('click', () => {
     updateSelectedWindow({ titleColor: '' }, false);
@@ -3224,7 +3671,7 @@
     const win = getSelectedWindow();
     if (!win) return;
     const m = resolveWindowMetrics(win);
-    const topSafe = state.showTopBar ? TOP_BAR_TOP + TOP_BAR_H + GAP_TOP_TO_MOCKUP : 0;
+    const topSafe = state.showTopBar ? TOP_BAR_TOP + getActiveTopBarHeight() + GAP_TOP_TO_MOCKUP : 0;
     const bottomSafe = CANVAS_H - state.subtitleHeight;
     const frameY = Math.round(topSafe + (bottomSafe - topSafe - m.frameH) / 2);
     updateSelectedWindow({
@@ -3281,6 +3728,84 @@
     updateSelectedWindow(patch, false);
   });
 
+  bindHexColorInput(
+    inputWinBorderColorHex,
+    (hex) => {
+      const win = getSelectedWindow();
+      const patch = { borderColor: hex };
+      if (hex && win && Number(win.borderWidth) === 0) {
+        patch.borderWidth = 2;
+      }
+      updateSelectedWindow(patch, false);
+    },
+    true
+  );
+
+  // 渐变边框与跑马灯事件
+  winBorderModeSwitch.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    const mode = btn.dataset.borderMode === 'gradient' ? 'gradient' : 'solid';
+    const win = getSelectedWindow();
+    const patch = { borderColorMode: mode };
+    if (mode === 'gradient' && win && Number(win.borderWidth) < 2) {
+      patch.borderWidth = 3;
+    }
+    updateSelectedWindow(patch, false);
+  });
+
+  winBorderGradPresets.addEventListener('click', (e) => {
+    const btn = e.target.closest('.swatch-btn');
+    if (!btn) return;
+    const win = getSelectedWindow();
+    const patch = { borderColorMode: 'gradient' };
+    if (btn.dataset.rainbow === '1') {
+      patch.borderMarqueeRainbow = true;
+      patch.borderMarquee = true;
+    } else {
+      patch.borderMarqueeRainbow = false;
+      patch.borderGradStart = btn.dataset.g1 || '#a855f7';
+      patch.borderGradEnd = btn.dataset.g2 || '#38bdf8';
+    }
+    if (win && Number(win.borderWidth) < 2) patch.borderWidth = 3;
+    updateSelectedWindow(patch, false);
+  });
+
+  inputWinBorderG1.addEventListener('input', (e) => {
+    updateSelectedWindow({ borderColorMode: 'gradient', borderMarqueeRainbow: false, borderGradStart: e.target.value }, false);
+  });
+  bindHexColorInput(
+    inputWinBorderG1Hex,
+    (hex) => updateSelectedWindow({ borderColorMode: 'gradient', borderMarqueeRainbow: false, borderGradStart: hex }, false),
+    false
+  );
+  inputWinBorderG2.addEventListener('input', (e) => {
+    updateSelectedWindow({ borderColorMode: 'gradient', borderMarqueeRainbow: false, borderGradEnd: e.target.value }, false);
+  });
+  bindHexColorInput(
+    inputWinBorderG2Hex,
+    (hex) => updateSelectedWindow({ borderColorMode: 'gradient', borderMarqueeRainbow: false, borderGradEnd: hex }, false),
+    false
+  );
+  inputWinBorderGradAngle.addEventListener('input', (e) => {
+    updateSelectedWindow({ borderGradAngle: Number(e.target.value) }, false);
+  });
+  toggleWinBorderMarquee.addEventListener('change', (e) => {
+    const win = getSelectedWindow();
+    const patch = { borderColorMode: 'gradient', borderMarquee: e.target.checked };
+    if (e.target.checked && win && Number(win.borderWidth) < 2) patch.borderWidth = 3;
+    updateSelectedWindow(patch, false);
+  });
+  toggleWinBorderRainbow.addEventListener('change', (e) => {
+    const win = getSelectedWindow();
+    const patch = { borderColorMode: 'gradient', borderMarqueeRainbow: e.target.checked };
+    if (e.target.checked && win && Number(win.borderWidth) < 2) patch.borderWidth = 3;
+    updateSelectedWindow(patch, false);
+  });
+  inputWinBorderMarqueeSpeed.addEventListener('input', (e) => {
+    updateSelectedWindow({ borderMarqueeSpeed: Number(e.target.value) }, false);
+  });
+
   inputWinBorderOpacity.addEventListener('input', (e) => {
     updateSelectedWindow({ borderOpacity: Number(e.target.value) }, false);
   });
@@ -3318,6 +3843,12 @@
 
   // 模板操作事件
   saveNewTplBtn.addEventListener('click', () => void saveAsNewTemplate());
+  inputTplName.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      void saveAsNewTemplate();
+    }
+  });
   updateCurTplBtn.addEventListener('click', () => void overwriteCurrentTemplate());
   exportTplsBtn.addEventListener('click', exportCustomTemplatesJson);
   importTplsFile.addEventListener('change', (e) => {
@@ -3436,6 +3967,162 @@
     if (!btn) return;
     updateState({ topBarAlign: btn.dataset.align === 'full' ? 'full' : 'auto' });
   });
+  topbarStyleSwitch.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    const s = btn.dataset.topbarStyle;
+    updateState({ topBarStyle: s === 'solid' || s === 'minimal' ? s : 'glass' });
+  });
+  topbarSizeSwitch.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    const sz = btn.dataset.topbarSize;
+    updateState({ topBarSize: sz === 'sm' || sz === 'lg' ? sz : 'md' });
+  });
+
+  // 品牌强调色
+  accentColorSwatches.addEventListener('click', (e) => {
+    const btn = e.target.closest('.swatch-btn');
+    if (!btn) return;
+    updateState({ accentColor: btn.dataset.color || '' });
+  });
+  inputAccentColor.addEventListener('input', (e) => {
+    updateState({ accentColor: e.target.value });
+  });
+  bindHexColorInput(inputAccentColorHex, (hex) => updateState({ accentColor: hex }), true);
+
+  // 背景模式（预设 / 自定义渐变 / 纯色）与纹理/暗角
+  bgModeSwitch.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    const m = btn.dataset.bgMode;
+    updateState({ bgMode: m === 'gradient' || m === 'solid' ? m : 'preset' });
+  });
+  inputBgGradStart.addEventListener('input', (e) => updateState({ bgMode: 'gradient', bgGradStart: e.target.value }));
+  bindHexColorInput(inputBgGradStartHex, (hex) => updateState({ bgMode: 'gradient', bgGradStart: hex }), false);
+  inputBgGradEnd.addEventListener('input', (e) => updateState({ bgMode: 'gradient', bgGradEnd: e.target.value }));
+  bindHexColorInput(inputBgGradEndHex, (hex) => updateState({ bgMode: 'gradient', bgGradEnd: hex }), false);
+  inputBgGradAngle.addEventListener('input', (e) => updateState({ bgMode: 'gradient', bgGradAngle: Number(e.target.value) }));
+  inputBgSolidColor.addEventListener('input', (e) => updateState({ bgMode: 'solid', bgSolidColor: e.target.value }));
+  bindHexColorInput(inputBgSolidColorHex, (hex) => updateState({ bgMode: 'solid', bgSolidColor: hex }), false);
+
+  bgPatternSwitch.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    const p = btn.dataset.pattern;
+    updateState({ bgPattern: p === 'grid' || p === 'dots' || p === 'diagonal' ? p : 'none' });
+  });
+  inputBgPatternOpacity.addEventListener('input', (e) => updateState({ bgPatternOpacity: Number(e.target.value) }));
+  inputBgVignette.addEventListener('input', (e) => updateState({ bgVignette: Number(e.target.value) }));
+
+  // 全部窗口一键风格预设
+  globalWindowStylePresets.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-win-preset]');
+    if (!btn || !state.windows.length) return;
+    const kind = btn.dataset.winPreset;
+    const accent = normalizeHexColor(state.accentColor) || '#a78bfa';
+    pushUndoSnapshot();
+    const styleMap = {
+      'classic-macos': {
+        chromeStyle: 'macos',
+        radius: 14,
+        borderWidth: 1,
+        borderStyle: 'solid',
+        borderColorMode: 'solid',
+        borderColor: '',
+        borderMarquee: false,
+        borderMarqueeRainbow: false,
+        borderOpacity: 100,
+        borderGlow: 0,
+        shadowEnabled: true,
+      },
+      'clean-frameless': {
+        chromeStyle: 'frameless',
+        radius: 16,
+        borderWidth: 1,
+        borderStyle: 'solid',
+        borderColorMode: 'solid',
+        borderColor: '',
+        borderMarquee: false,
+        borderMarqueeRainbow: false,
+        borderOpacity: 75,
+        borderGlow: 0,
+        shadowEnabled: true,
+      },
+      'neon-glow': {
+        chromeStyle: 'frameless',
+        radius: 16,
+        borderWidth: 2,
+        borderStyle: 'solid',
+        borderColorMode: 'solid',
+        borderColor: accent,
+        borderMarquee: false,
+        borderMarqueeRainbow: false,
+        borderOpacity: 90,
+        borderGlow: 18,
+        shadowEnabled: true,
+      },
+      'marquee-flow': {
+        chromeStyle: 'frameless',
+        radius: 16,
+        borderWidth: 3,
+        borderStyle: 'solid',
+        borderColorMode: 'gradient',
+        borderGradStart: accent,
+        borderGradEnd: '#38bdf8',
+        borderGradAngle: 135,
+        borderMarquee: true,
+        borderMarqueeRainbow: false,
+        borderMarqueeSpeed: 4,
+        borderOpacity: 95,
+        borderGlow: 14,
+        shadowEnabled: true,
+      },
+      'floating-tag': {
+        chromeStyle: 'floating',
+        radius: 12,
+        borderWidth: 2,
+        borderStyle: 'solid',
+        borderColorMode: 'solid',
+        borderColor: accent,
+        borderMarquee: false,
+        borderMarqueeRainbow: false,
+        borderOpacity: 85,
+        borderGlow: 0,
+        shadowEnabled: true,
+        titlePos: 'top-left',
+        titleBackdrop: 'none',
+        titleBold: true,
+        titleColor: '',
+        titleOpacity: 100,
+      },
+      'rgb-marquee': {
+        chromeStyle: 'frameless',
+        radius: 16,
+        borderWidth: 3,
+        borderStyle: 'solid',
+        borderColorMode: 'gradient',
+        borderMarquee: true,
+        borderMarqueeRainbow: true,
+        borderMarqueeSpeed: 3.5,
+        borderOpacity: 100,
+        borderGlow: 14,
+        shadowEnabled: true,
+      },
+    };
+    const patch = styleMap[kind];
+    if (!patch) return;
+    state.windows.forEach((w) => {
+      Object.assign(w, patch);
+      if (patch.chromeStyle === 'floating' && !String(w.windowTitle || '').trim()) {
+        w.windowTitle = w.name || 'MAIN';
+      }
+    });
+    saveState();
+    syncAllUI();
+    render();
+    showToast('已将所选风格一键应用到全部窗口（按 Ctrl+Z 可撤销）');
+  });
 
   inputTopic.addEventListener('input', (e) => updateState({ topic: e.target.value }, true));
   inputBrand.addEventListener('input', (e) => updateState({ brand: e.target.value }, true));
@@ -3447,7 +4134,7 @@
     if (!btn) return;
     const preset = btn.dataset.preset;
     const nextTheme = btn.dataset.theme === 'light' ? 'light' : 'dark';
-    const patch = { preset, theme: nextTheme };
+    const patch = { bgMode: 'preset', preset, theme: nextTheme };
     if (!state.bgUrl.trim() && !customBgObjectUrl && nextTheme !== state.theme) {
       patch.bgDim = nextTheme === 'light' ? 0 : 22;
     }
@@ -3508,6 +4195,15 @@
 
   // ==================== OBS WebSocket v5 客户端（纯前端零依赖） ====================
   function loadObsWsConfig() {
+    try {
+      const rawBindings = localStorage.getItem(TEMPLATE_OBS_BINDINGS_KEY);
+      if (rawBindings) {
+        const parsed = JSON.parse(rawBindings);
+        if (parsed && typeof parsed === 'object') templateObsBindings = parsed;
+      }
+    } catch {
+      templateObsBindings = {};
+    }
     try {
       const raw = localStorage.getItem(OBS_WS_CONFIG_KEY);
       if (!raw) return;
@@ -3771,9 +4467,13 @@
     }
 
     obsScenes = allScenes;
+    const activeTpl = getAllTemplates().find((t) => t.id === state.activeTemplateId);
+    const tplBinding = activeTpl ? getTemplateObsBinding(activeTpl) : { obsSceneName: state.obsSceneName || '', obsBrowserSourceName: state.obsBrowserSourceName || '' };
+    const preferredScene = state.obsSceneName || tplBinding.obsSceneName;
+
     if (!keepSelectedScene || !obsScenes.includes(obsCurrentScene)) {
-      if (state.obsSceneName && obsScenes.includes(state.obsSceneName)) {
-        obsCurrentScene = state.obsSceneName;
+      if (preferredScene && obsScenes.includes(preferredScene)) {
+        obsCurrentScene = preferredScene;
       } else {
         obsCurrentScene = sceneData.currentProgramSceneName || obsScenes[0] || '';
       }
@@ -3786,10 +4486,19 @@
       })
       .join('');
 
-    await refreshObsSceneItems();
+    await refreshObsSceneItems(false);
+
+    // 若当前模板已记录过有效 OBS 绑定，连接后自动恢复确认状态，免重复点「应用」
+    const savedBrowser = state.obsBrowserSourceName || tplBinding.obsBrowserSourceName;
+    if (savedBrowser && obsBrowserNames.includes(savedBrowser)) {
+      obsBrowserSourceName = savedBrowser;
+      inputObsBrowserSource.value = savedBrowser;
+      obsBindingConfirmed = true;
+      updateObsBindingHint();
+    }
   }
 
-  async function refreshObsSceneItems() {
+  async function refreshObsSceneItems(strictTemplateBinding = false) {
     // 1. 拉取当前场景（及内部分组）下的所有可对齐来源
     const flattened = [];
     obsSceneItemsUnsupported = false;
@@ -3846,11 +4555,16 @@
         .filter((it) => it.inputKind === 'browser_source')
         .map((it) => it.sourceName);
     }
+    obsBrowserNames = browserNames;
 
-    // 优先使用当前模板记录的浏览器源；若为空则仅做下拉预选，不自动覆盖 OBS（需点「应用」确认）
-    const preferredBrowser = state.obsBrowserSourceName || obsBrowserSourceName;
+    // 优先使用当前模板记录的浏览器源；严格模式下若该模板未绑定，则保持空项避免串到上一个模板的源
+    const preferredBrowser = strictTemplateBinding
+      ? state.obsBrowserSourceName || ''
+      : state.obsBrowserSourceName || obsBrowserSourceName;
     if (preferredBrowser && browserNames.includes(preferredBrowser)) {
       obsBrowserSourceName = preferredBrowser;
+    } else if (strictTemplateBinding) {
+      obsBrowserSourceName = '';
     } else if (!obsBrowserSourceName || !browserNames.includes(obsBrowserSourceName)) {
       const inCurScene = browserNames.find((n) => obsSceneItems.some((it) => it.sourceName === n));
       obsBrowserSourceName = inCurScene || browserNames[0] || '';
@@ -4080,17 +4794,18 @@
     state.obsBrowserSourceName = obsBrowserSourceName;
     obsBindingConfirmed = true;
     saveObsWsConfig();
+    saveTemplateObsBinding(state.activeTemplateId, obsCurrentScene, obsBrowserSourceName);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
       // ignore
     }
     updateObsBindingHint();
-    await refreshObsSceneItems();
+    await refreshObsSceneItems(true);
     const pushed = obsBrowserSourceName ? await pushBrowserSourceToObs(true) : false;
     await alignAllBoundWindowsToObs(true);
     if (pushed) {
-      showToast(`已应用并刷新 OBS 浏览器源「${obsBrowserSourceName}」`);
+      showToast(`已绑定当前模板并刷新 OBS 浏览器源「${obsBrowserSourceName}」`);
     } else {
       showToast(`已确认场景「${obsCurrentScene}」对应关系`);
     }
@@ -4151,7 +4866,27 @@
     await copyObsSceneUrl(extractSnapshotFromState(), '当前配置', warnLocalBg);
   });
 
+  // 统一底栏事件
+  footerUndoBtn.addEventListener('click', performUndo);
+  footerEditBtn.addEventListener('click', () => setEditMode(!editMode));
+  footerGuidesBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    footerGuidesPopover.hidden = !footerGuidesPopover.hidden;
+  });
+  footerGuidesPopover.addEventListener('click', (e) => e.stopPropagation());
+  document.addEventListener('click', () => {
+    if (!footerGuidesPopover.hidden) footerGuidesPopover.hidden = true;
+  });
+  footerCopyUrlBtn.addEventListener('click', async () => {
+    const warnLocalBg = !state.bgUrl.trim() && Boolean(customBgObjectUrl);
+    await copyObsSceneUrl(extractSnapshotFromState(), '当前配置', warnLocalBg);
+  });
+
   resetAllBtn.addEventListener('click', () => {
+    const confirmMsg = window.CastFrameI18n
+      ? window.CastFrameI18n.t('确定重置为默认单屏模板吗？当前未保存为模板的布局与背景图将被清空。')
+      : '确定重置为默认单屏模板吗？当前未保存为模板的布局与背景图将被清空。';
+    if (!window.confirm(confirmMsg)) return;
     if (customBgObjectUrl) {
       URL.revokeObjectURL(customBgObjectUrl);
       customBgObjectUrl = '';

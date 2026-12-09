@@ -2,8 +2,8 @@
 
 # CastFrame
 
-**多窗直播录屏台 · 零依赖透明镂空画框排版工具**  
-**Multi-Window Transparent Cutout Stage for Streaming, Recording & Demos**
+**透明多窗画框 · 直播录屏专用 · 零依赖本地离线使用 · 拖拽排版 · 一键映射 OBS**  
+**Transparent Multi-Window Frame · Streaming & Recording · Zero-Dependency Offline · Drag-and-Drop · One-Click OBS Sync**
 
 ![Zero Dependencies](https://img.shields.io/badge/dependencies-zero-2ea44f?style=flat-square)
 ![Canvas](https://img.shields.io/badge/canvas-1080P%20%7C%202K%20%7C%209%3A16-7c5cff?style=flat-square)
@@ -21,8 +21,8 @@
 
 ## 简体中文
 
-**CastFrame（多窗直播录屏台）** 是一款**纯前端、零依赖、本地离线可用**的多窗口透明镂空画框与可视化排版工具。  
-兼容 **OBS Studio**、**Streamlabs**、**PRISM Live**、**vMix** 等所有支持浏览器源的直播/录屏软件——直接用 Chrome / Edge 打开 `index.html` 完成排版，即可一键生成自包含场景链接或通过 OBS WebSocket 无缝同步，实现零损耗圆角透明镂空录制与直播。
+**CastFrame（透明多窗画框）** 是一款**直播录屏专用、零依赖、本地离线可用**的可视化多窗口画框工具。  
+兼容 **OBS Studio**、**Streamlabs**、**PRISM Live**、**vMix** 等所有支持浏览器源的直播/录屏软件——直接用 Chrome / Edge 打开 `index.html` 拖拽排版，即可一键映射同步到 OBS，实现零损耗圆角透明镂空录制与直播。
 
 ### 核心特性
 
