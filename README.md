@@ -24,6 +24,12 @@
 **CastFrame（透明多窗画框）** 是一款**直播录屏专用、零依赖、本地离线可用**的可视化多窗口画框工具。  
 兼容 **OBS Studio**、**Streamlabs**、**PRISM Live**、**vMix** 等所有支持浏览器源的直播/录屏软件——直接用 Chrome / Edge 打开 `index.html` 拖拽排版，即可一键映射同步到 OBS，实现零损耗圆角透明镂空录制与直播。
 
+![CastFrame 控制台与磨砂玻璃直播布局预览](./docs/preview-studio-zh.png)
+
+| 手账贴纸质感 & 6 款顶部装饰 | 画布拖拽排版 & OBS 坐标同步 |
+| :---: | :---: |
+| ![手账贴纸质感与顶部装饰预览](./docs/preview-sticker-zh.png) | ![画布拖拽排版与 OBS 输出同步预览](./docs/preview-edit-zh.png) |
+
 ### 核心特性
 
 - **多分辨率矢量画布**
@@ -77,6 +83,12 @@
 
 **CastFrame** is a **pure-frontend, zero-dependency, offline-first** multi-window transparent cutout stage and visual layout builder.  
 Designed for **OBS Studio**, **Streamlabs**, **PRISM Live**, **vMix**, and any broadcasting/recording software that supports Browser Sources—open `index.html` directly in your browser, arrange your windows visually, and sync or copy a self-contained scene URL straight into your streaming software.
+
+![CastFrame Studio & Frosted-Glass Livestream Preview](./docs/preview-studio-en.png)
+
+| Sticker Journal Surface & 6 Top Decorations | Drag-and-Drop Layout & OBS Sync |
+| :---: | :---: |
+| ![Sticker Journal Surface & Top Decorations](./docs/preview-sticker-en.png) | ![Drag-and-Drop Layout & OBS Output Sync](./docs/preview-edit-en.png) |
 
 ### Key Features
 
@@ -141,9 +153,10 @@ Designed for **OBS Studio**, **Streamlabs**, **PRISM Live**, **vMix**, and any b
 ```text
 cast-frame/
 ├── index.html   # 页面结构、SVG 多窗口透明镂空遮罩与控制台 UI
-├── stage.css    # 深/浅色磨砂玻璃样式、多窗口外壳与编辑交互样式
+├── stage.css    # 深/浅色磨砂玻璃与手账贴纸样式、顶部装饰与编辑交互
 ├── i18n.js      # 中英双语界面快捷切换模块
 ├── stage.js     # 多窗口排版引擎、磁吸对齐、模板存储与 OBS WebSocket v5 客户端
+├── docs/        # README 中英文实景演示截图
 ├── .gitignore   # 个人隐私素材与本地配置忽略规则
 ├── LICENSE      # GNU Affero General Public License v3.0 (AGPL-3.0)
 └── README.md    # 中英双语说明文档

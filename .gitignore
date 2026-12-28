@@ -30,8 +30,8 @@ scenes*.txt
 *.wav
 
 # 若后续需要在 README 中提交公开示例图，可取消下方注释放行指定目录：
-# !docs/
-# !docs/*.png
+!docs/
+!docs/*.png
 
 # 3. 个人素材与私有目录
 assets/
