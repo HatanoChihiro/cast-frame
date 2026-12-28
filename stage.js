@@ -46,8 +46,88 @@
     'sky-breeze',
     'celadon-mint',
     'pure-alabaster',
+    'strawberry-cream',
   ]);
   const NO_GLOW_PRESETS = new Set(['matte', 'pure-alabaster']);
+  const LEGACY_STICKER_PRESETS = new Set(['strawberry-cream', 'blueberry-night']);
+  const PRESET_META = {
+    'strawberry-cream': {
+      patternColor: '#b56876',
+      dimColor: '#fff9f5',
+      sticker: {
+        ink: '#5c3d34',
+        surface: '#fffdf9',
+        surfaceAlt: '#ffefe6',
+        shadow: 'rgba(92, 61, 52, 0.86)',
+        text: '#4f352e',
+        pillBg: '#f8e6ea',
+        pillText: '#58333c',
+        badgeBg: '#fbf0db',
+        badgeText: '#563f26',
+        accent: '#c87d87',
+        accentText: '#fffaf7',
+        brandDot: '#f5d07a',
+      },
+      tape: {
+        a: 'rgba(219, 162, 172, 0.84)',
+        aStripe: 'rgba(255, 245, 238, 0.94)',
+        b: 'rgba(245, 208, 122, 0.78)',
+        bStripe: 'rgba(255, 250, 242, 0.94)',
+        border: 'rgba(92, 61, 52, 0.42)',
+        shadow: 'rgba(92, 61, 52, 0.22)',
+      },
+      decor: {
+        solid: '#d48490',
+        alt: '#f5d07a',
+        ink: '#5c3d34',
+        stripe: '#fffaf7',
+      },
+    },
+    'blueberry-night': {
+      patternColor: '#d694a3',
+      dimColor: '#1d1724',
+      sticker: {
+        ink: '#6b5375',
+        surface: '#241c2d',
+        surfaceAlt: '#2c2237',
+        shadow: '#100b14',
+        text: '#f6ecf2',
+        pillBg: '#322640',
+        pillText: '#f3d9e2',
+        badgeBg: '#352a45',
+        badgeText: '#f5d07a',
+        accent: '#d694a3',
+        accentText: '#2c1522',
+        brandDot: '#f5d07a',
+      },
+      tape: {
+        a: 'rgba(214, 148, 163, 0.62)',
+        aStripe: 'rgba(74, 56, 86, 0.82)',
+        b: 'rgba(181, 154, 214, 0.58)',
+        bStripe: 'rgba(62, 48, 78, 0.84)',
+        border: 'rgba(246, 236, 242, 0.28)',
+        shadow: 'rgba(16, 11, 20, 0.55)',
+      },
+      decor: {
+        solid: '#d694a3',
+        alt: '#b59ad6',
+        ink: '#f6ecf2',
+        stripe: '#241c2d',
+      },
+    },
+  };
+
+  function resolveSurfaceStyle(rawSurface, rawPreset) {
+    if (rawSurface === 'sticker' || rawSurface === 'glass') return rawSurface;
+    return LEGACY_STICKER_PRESETS.has(rawPreset) ? 'sticker' : 'glass';
+  }
+
+  function getLegacyWindowDefaults(rawState) {
+    if (rawState && rawState.surfaceStyle === undefined && LEGACY_STICKER_PRESETS.has(rawState.preset)) {
+      return { shadowStyle: 'hard', windowDecor: 'tape' };
+    }
+    return { shadowStyle: 'soft', windowDecor: 'none' };
+  }
 
   // ==================== 内置场景模板 ====================
   const BUILTIN_TEMPLATES = [
@@ -392,6 +472,7 @@
     return {
       activeTemplateId: BUILTIN_TEMPLATES[0].id,
       orientation: 'landscape',
+      surfaceStyle: 'glass',
       accentColor: '',
       bgMode: 'preset',
       bgSolidColor: '#121524',
@@ -400,6 +481,7 @@
       bgGradAngle: 135,
       bgPattern: 'none',
       bgPatternOpacity: 14,
+      bgPatternColor: '',
       bgVignette: 0,
       topBarStyle: 'glass',
       topBarSize: 'md',
@@ -492,6 +574,27 @@
   const toggleTitleItalic = $('toggle-title-italic');
   const inputTitlePos = $('input-title-pos');
   const inputTitleBackdrop = $('input-title-backdrop');
+  const floatingOutlineOptions = $('floating-outline-options');
+  const inputTitleStrokeColor = $('input-title-stroke-color');
+  const inputTitleStrokeColorHex = $('input-title-stroke-color-hex');
+  const resetTitleStrokeColorBtn = $('reset-title-stroke-color-btn');
+  const inputTitleStrokeWidth = $('input-title-stroke-width');
+  const valTitleStrokeWidth = $('val-title-stroke-width');
+  const floatingPillOptions = $('floating-pill-options');
+  const inputTitlePillBg = $('input-title-pill-bg');
+  const inputTitlePillBgHex = $('input-title-pill-bg-hex');
+  const resetTitlePillBgBtn = $('reset-title-pill-bg-btn');
+  const inputTitlePillOpacity = $('input-title-pill-opacity');
+  const valTitlePillOpacity = $('val-title-pill-opacity');
+  const fieldTitlePillBorder = $('field-title-pill-border');
+  const inputTitlePillBorder = $('input-title-pill-border');
+  const inputTitlePillBorderHex = $('input-title-pill-border-hex');
+  const resetTitlePillBorderBtn = $('reset-title-pill-border-btn');
+  const inputTitlePillBw = $('input-title-pill-bw');
+  const valTitlePillBw = $('val-title-pill-bw');
+  const inputTitlePillRadius = $('input-title-pill-radius');
+  const valTitlePillRadius = $('val-title-pill-radius');
+  const resetTitleOffsetBtn = $('reset-title-offset-btn');
   const inputTitleFontPreset = $('input-title-font-preset');
   const localFontsOptgroup = $('local-fonts-optgroup');
   const localFontsDatalist = $('local-fonts-datalist');
@@ -521,11 +624,23 @@
   const winAutofitBtn = $('win-autofit-btn');
   const inputWinRadius = $('input-win-radius');
   const valWinRadius = $('val-win-radius');
-  const toggleWinShadow = $('toggle-win-shadow');
+  const winShadowSwitch = $('win-shadow-switch');
+  const fieldWinShadowColor = $('field-win-shadow-color');
+  const inputWinShadowColor = $('input-win-shadow-color');
+  const inputWinShadowColorHex = $('input-win-shadow-color-hex');
+  const resetWinShadowColorBtn = $('reset-win-shadow-color-btn');
+  const fieldWinDecor = $('field-win-decor');
+  const inputWinDecor = $('input-win-decor');
+  const fieldWinDecorColor = $('field-win-decor-color');
+  const inputWinDecorColor = $('input-win-decor-color');
+  const inputWinDecorColorHex = $('input-win-decor-color-hex');
+  const resetWinDecorColorBtn = $('reset-win-decor-color-btn');
   const inputWinBorderWidth = $('input-win-border-width');
   const valWinBorderWidth = $('val-win-border-width');
+  const fieldWinBorderStyle = $('field-win-border-style');
   const inputWinBorderStyle = $('input-win-border-style');
   const valWinBorderColor = $('val-win-border-color');
+  const winBorderColorBlock = $('win-border-color-block');
   const winBorderModeSwitch = $('win-border-mode-switch');
   const winBorderSolidPanel = $('win-border-solid-panel');
   const winBorderGradientPanel = $('win-border-gradient-panel');
@@ -546,6 +661,7 @@
   const fieldWinBorderMarqueeSpeed = $('field-win-border-marquee-speed');
   const inputWinBorderMarqueeSpeed = $('input-win-border-marquee-speed');
   const valWinBorderMarqueeSpeed = $('val-win-border-marquee-speed');
+  const fieldWinBorderOpacity = $('field-win-border-opacity');
   const inputWinBorderOpacity = $('input-win-border-opacity');
   const valWinBorderOpacity = $('val-win-border-opacity');
   const inputWinBorderGlow = $('input-win-border-glow');
@@ -587,6 +703,10 @@
   const inputBgSolidColor = $('input-bg-solid-color');
   const inputBgSolidColorHex = $('input-bg-solid-color-hex');
   const bgPatternSwitch = $('bg-pattern-switch');
+  const fieldBgPatternColor = $('field-bg-pattern-color');
+  const inputBgPatternColor = $('input-bg-pattern-color');
+  const inputBgPatternColorHex = $('input-bg-pattern-color-hex');
+  const resetBgPatternColorBtn = $('reset-bg-pattern-color-btn');
   const fieldBgPatternOpacity = $('field-bg-pattern-opacity');
   const inputBgPatternOpacity = $('input-bg-pattern-opacity');
   const valBgPatternOpacity = $('val-bg-pattern-opacity');
@@ -603,12 +723,14 @@
   const inputVersion = $('input-version');
   const inputSubBadge = $('input-sub-badge');
   const themeModeSwitch = $('theme-mode-switch');
+  const surfaceStyleSwitch = $('surface-style-switch');
   const presetGrid = $('preset-grid');
   const presetGridLight = $('preset-grid-light');
   const inputBgFile = $('input-bg-file');
   const clearBgBtn = $('clear-bg-btn');
   const inputBgUrl = $('input-bg-url');
   const applyBgUrlBtn = $('apply-bg-url-btn');
+  const fieldBgBlur = $('field-bg-blur');
   const inputBgBlur = $('input-bg-blur');
   const valBgBlur = $('val-bg-blur');
   const labelBgDim = $('label-bg-dim');
@@ -616,6 +738,7 @@
   const valBgDim = $('val-bg-dim');
   const inputSubtitleHeight = $('input-subtitle-height');
   const valSubtitleHeight = $('val-subtitle-height');
+  const fieldSubtitleScrim = $('field-subtitle-scrim');
   const toggleSubtitleScrim = $('toggle-subtitle-scrim');
   const toggleSubtitleGuide = $('toggle-subtitle-guide');
   const toggleEmptyHint = $('toggle-empty-hint');
@@ -904,10 +1027,18 @@
   const VALID_CHROME_STYLES = new Set(['macos', 'windows', 'floating', 'frameless']);
   const VALID_TITLE_POS = new Set(['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-center', 'bottom-right']);
   const VALID_TITLE_BACKDROP = new Set(['none', 'outline', 'pill']);
+  const VALID_WINDOW_DECORS = new Set(['none', 'tape', 'corners', 'pin', 'clip', 'dots', 'ribbon']);
   const WINDOW_STYLE_KEYS = [
     'chromeStyle',
     'titlePos',
     'titleBackdrop',
+    'titleStrokeColor',
+    'titleStrokeWidth',
+    'titlePillBg',
+    'titlePillOpacity',
+    'titlePillBorder',
+    'titlePillBorderWidth',
+    'titlePillRadius',
     'titleFont',
     'titleCustomFont',
     'titleFontSize',
@@ -932,6 +1063,10 @@
     'borderOpacity',
     'borderGlow',
     'shadowEnabled',
+    'shadowStyle',
+    'shadowColor',
+    'windowDecor',
+    'windowDecorColor',
   ];
   const WINDOW_STYLE_KEY_SET = new Set(WINDOW_STYLE_KEYS);
 
@@ -954,7 +1089,7 @@
     return ASPECT_RATIOS[win.aspectRatio] || null;
   }
 
-  function normalizeWindow(raw, idx) {
+  function normalizeWindow(raw, idx, defaults = {}) {
     const chromeStyle = VALID_CHROME_STYLES.has(raw.chromeStyle) ? raw.chromeStyle : 'macos';
     const aspectRatio = Object.prototype.hasOwnProperty.call(ASPECT_RATIOS, raw.aspectRatio)
       ? raw.aspectRatio
@@ -963,6 +1098,17 @@
       raw.borderStyle === 'dashed' || raw.borderStyle === 'double' ? raw.borderStyle : 'solid';
     const titlePos = VALID_TITLE_POS.has(raw.titlePos) ? raw.titlePos : 'top-left';
     const titleBackdrop = VALID_TITLE_BACKDROP.has(raw.titleBackdrop) ? raw.titleBackdrop : 'none';
+    const shadowStyle =
+      raw.shadowStyle === 'hard' || raw.shadowStyle === 'soft'
+        ? raw.shadowStyle
+        : defaults.shadowStyle === 'hard'
+          ? 'hard'
+          : 'soft';
+    const windowDecor = VALID_WINDOW_DECORS.has(raw.windowDecor)
+      ? raw.windowDecor
+      : VALID_WINDOW_DECORS.has(defaults.windowDecor)
+        ? defaults.windowDecor
+        : 'none';
     const rawCustomRatio = Number(raw.customRatio);
     return {
       id: raw.id || `win-${idx + 1}`,
@@ -977,6 +1123,25 @@
       windowTitle: typeof raw.windowTitle === 'string' ? raw.windowTitle : '',
       titlePos,
       titleBackdrop,
+      titleStrokeColor: normalizeHexColor(raw.titleStrokeColor),
+      titleStrokeWidth:
+        raw.titleStrokeWidth !== null && raw.titleStrokeWidth !== undefined && raw.titleStrokeWidth !== '' && Number.isFinite(Number(raw.titleStrokeWidth))
+          ? clamp(Number(raw.titleStrokeWidth), 1, 10)
+          : null,
+      titlePillBg: normalizeHexColor(raw.titlePillBg),
+      titlePillOpacity:
+        raw.titlePillOpacity !== null && raw.titlePillOpacity !== undefined && raw.titlePillOpacity !== '' && Number.isFinite(Number(raw.titlePillOpacity))
+          ? clamp(Number(raw.titlePillOpacity), 15, 100)
+          : null,
+      titlePillBorder: normalizeHexColor(raw.titlePillBorder),
+      titlePillBorderWidth:
+        raw.titlePillBorderWidth !== null && raw.titlePillBorderWidth !== undefined && raw.titlePillBorderWidth !== '' && Number.isFinite(Number(raw.titlePillBorderWidth))
+          ? clamp(Number(raw.titlePillBorderWidth), 0, 6)
+          : null,
+      titlePillRadius:
+        raw.titlePillRadius !== null && raw.titlePillRadius !== undefined && raw.titlePillRadius !== '' && Number.isFinite(Number(raw.titlePillRadius))
+          ? clamp(Number(raw.titlePillRadius), 0, 32)
+          : null,
       titleFont: typeof raw.titleFont === 'string' ? raw.titleFont : '',
       titleCustomFont: typeof raw.titleCustomFont === 'string' ? raw.titleCustomFont : '',
       titleFontSize: Number.isFinite(Number(raw.titleFontSize)) ? clamp(Number(raw.titleFontSize), 14, 96) : 42,
@@ -1001,6 +1166,10 @@
       borderOpacity: Number.isFinite(Number(raw.borderOpacity)) ? clamp(Number(raw.borderOpacity), 10, 100) : 100,
       borderGlow: Number.isFinite(Number(raw.borderGlow)) ? clamp(Number(raw.borderGlow), 0, 32) : 0,
       shadowEnabled: raw.shadowEnabled !== undefined ? Boolean(raw.shadowEnabled) : true,
+      shadowStyle,
+      shadowColor: normalizeHexColor(raw.shadowColor),
+      windowDecor,
+      windowDecorColor: normalizeHexColor(raw.windowDecorColor),
       obsSourceName: typeof raw.obsSourceName === 'string' ? raw.obsSourceName : '',
       autoFit: Boolean(raw.autoFit),
     };
@@ -1065,11 +1234,13 @@
     }
     const entry = undoStack.pop();
     const snap = entry.snapshot;
+    const legacyWinDefaults = getLegacyWindowDefaults(snap);
     state = {
       ...state,
       ...snap,
       orientation: normalizeOrientation(snap.orientation),
-      windows: (snap.windows || []).map(normalizeWindow),
+      surfaceStyle: resolveSurfaceStyle(snap.surfaceStyle, snap.preset),
+      windows: (snap.windows || []).map((w, i) => normalizeWindow(w, i, legacyWinDefaults)),
     };
     selectedWindowId = entry.selectedWindowId || (state.windows[0] && state.windows[0].id) || '';
     selectedWindowIds = new Set(entry.selectedWindowIds && entry.selectedWindowIds.length ? entry.selectedWindowIds : [selectedWindowId]);
@@ -1130,6 +1301,7 @@
   function extractSnapshotFromState() {
     return {
       orientation: normalizeOrientation(state.orientation),
+      surfaceStyle: state.surfaceStyle === 'sticker' ? 'sticker' : 'glass',
       obsSceneName: state.obsSceneName || '',
       obsBrowserSourceName: state.obsBrowserSourceName || '',
       accentColor: state.accentColor || '',
@@ -1145,6 +1317,7 @@
       bgPatternOpacity: Number.isFinite(Number(state.bgPatternOpacity))
         ? clamp(Number(state.bgPatternOpacity), 4, 50)
         : 14,
+      bgPatternColor: normalizeHexColor(state.bgPatternColor),
       bgVignette: Number.isFinite(Number(state.bgVignette)) ? clamp(Number(state.bgVignette), 0, 80) : 0,
       showTopBar: state.showTopBar,
       topBarAlign: state.topBarAlign,
@@ -1197,9 +1370,10 @@
     if (!tpl || !tpl.snapshot) return;
     const snap = cloneData(tpl.snapshot);
     const binding = getTemplateObsBinding(tpl);
+    const legacyWinDefaults = getLegacyWindowDefaults(snap);
     const normalizedWindows =
       Array.isArray(snap.windows) && snap.windows.length
-        ? snap.windows.map(normalizeWindow)
+        ? snap.windows.map((w, i) => normalizeWindow(w, i, legacyWinDefaults))
         : cloneData(BUILTIN_TEMPLATES[0].snapshot.windows);
 
     state = {
@@ -1208,6 +1382,7 @@
       showEmptyHint: state.showEmptyHint,
       orientation: normalizeOrientation(snap.orientation),
       ...snap,
+      surfaceStyle: resolveSurfaceStyle(snap.surfaceStyle, snap.preset),
       obsSceneName: binding.obsSceneName,
       obsBrowserSourceName: binding.obsBrowserSourceName,
       windows: normalizedWindows,
@@ -1273,11 +1448,17 @@
       const rawV2 = localStorage.getItem(STORAGE_KEY);
       if (rawV2) {
         const parsed = JSON.parse(rawV2);
+        const legacyWinDefaults = getLegacyWindowDefaults(parsed);
         const windows =
           Array.isArray(parsed.windows) && parsed.windows.length
-            ? parsed.windows.map(normalizeWindow)
+            ? parsed.windows.map((w, i) => normalizeWindow(w, i, legacyWinDefaults))
             : cloneData(BUILTIN_TEMPLATES[0].snapshot.windows);
-        state = { ...makeDefaultState(), ...parsed, windows };
+        state = {
+          ...makeDefaultState(),
+          ...parsed,
+          surfaceStyle: resolveSurfaceStyle(parsed.surfaceStyle, parsed.preset),
+          windows,
+        };
       } else {
         const rawV1 = localStorage.getItem(STORAGE_KEY_V1);
         if (rawV1) {
@@ -1323,10 +1504,12 @@
       const decoded = decodeConfigFromParam(rawCfg);
       if (decoded && Array.isArray(decoded.windows) && decoded.windows.length) {
         isEmbeddedUrlConfig = true;
+        const legacyWinDefaults = getLegacyWindowDefaults(decoded);
         state = {
           ...makeDefaultState(),
           ...decoded,
-          windows: decoded.windows.map(normalizeWindow),
+          surfaceStyle: resolveSurfaceStyle(decoded.surfaceStyle, decoded.preset),
+          windows: decoded.windows.map((w, i) => normalizeWindow(w, i, legacyWinDefaults)),
           showSubtitleGuide: false,
           showEmptyHint: false,
         };
@@ -1339,10 +1522,12 @@
       const tpl = findTemplateByIdOrName(params.get('template'));
       if (tpl) {
         const snap = cloneData(tpl.snapshot);
+        const legacyWinDefaults = getLegacyWindowDefaults(snap);
         state = {
           ...state,
           ...snap,
-          windows: snap.windows.map(normalizeWindow),
+          surfaceStyle: resolveSurfaceStyle(snap.surfaceStyle, snap.preset),
+          windows: snap.windows.map((w, i) => normalizeWindow(w, i, legacyWinDefaults)),
           activeTemplateId: tpl.id,
         };
       }
@@ -1360,6 +1545,13 @@
       if (!params.has('theme')) {
         state.theme = LIGHT_PRESETS.has(state.preset) ? 'light' : 'dark';
       }
+      if (!params.has('surface')) {
+        state.surfaceStyle = resolveSurfaceStyle(undefined, state.preset);
+      }
+    }
+    if (params.has('surface')) {
+      const s = params.get('surface');
+      if (s === 'sticker' || s === 'glass') state.surfaceStyle = s;
     }
     if (params.has('theme')) {
       const t = params.get('theme');
@@ -1483,7 +1675,10 @@
     cornerEditLabel.textContent = editMode ? '完成布局 (E)' : '布局 (E)';
 
     const isLight = state.theme === 'light';
+    const surfaceStyle = state.surfaceStyle === 'sticker' ? 'sticker' : 'glass';
+    const presetMeta = state.bgMode === 'preset' ? PRESET_META[state.preset] || null : null;
     stageCanvas.classList.toggle('theme-light', isLight);
+    stageCanvas.classList.toggle('surface-sticker', surfaceStyle === 'sticker');
 
     // 0. 品牌强调色联动
     const accentHex = normalizeHexColor(state.accentColor);
@@ -1501,6 +1696,60 @@
       stageCanvas.style.removeProperty('--stage-accent-glow');
       stageCanvas.style.removeProperty('--stage-accent-text');
       stageCanvas.style.removeProperty('--stage-accent-badge-bg');
+    }
+
+    // 0.1 手账贴纸质感与和纸胶带配色变量
+    const stickerProps = [
+      ['--sticker-ink', 'ink'],
+      ['--sticker-surface', 'surface'],
+      ['--sticker-surface-alt', 'surfaceAlt'],
+      ['--sticker-shadow', 'shadow'],
+      ['--sticker-text', 'text'],
+      ['--sticker-pill-bg', 'pillBg'],
+      ['--sticker-pill-text', 'pillText'],
+      ['--sticker-badge-bg', 'badgeBg'],
+      ['--sticker-badge-text', 'badgeText'],
+      ['--sticker-accent', 'accent'],
+      ['--sticker-accent-text', 'accentText'],
+      ['--sticker-brand-dot', 'brandDot'],
+    ];
+    if (presetMeta && presetMeta.sticker) {
+      stickerProps.forEach(([cssVar, key]) => {
+        stageCanvas.style.setProperty(cssVar, presetMeta.sticker[key]);
+      });
+    } else {
+      stickerProps.forEach(([cssVar]) => {
+        stageCanvas.style.removeProperty(cssVar);
+      });
+    }
+
+    if (presetMeta && presetMeta.tape) {
+      stageCanvas.style.setProperty('--tape-a', presetMeta.tape.a);
+      stageCanvas.style.setProperty('--tape-a-stripe', presetMeta.tape.aStripe);
+      stageCanvas.style.setProperty('--tape-b', presetMeta.tape.b);
+      stageCanvas.style.setProperty('--tape-b-stripe', presetMeta.tape.bStripe);
+      stageCanvas.style.setProperty('--tape-border', presetMeta.tape.border);
+      stageCanvas.style.setProperty('--tape-shadow', presetMeta.tape.shadow);
+    } else {
+      const baseTapeHex = accentHex || (isLight ? '#7c5cff' : '#a78bfa');
+      stageCanvas.style.setProperty('--tape-a', hexToRgba(baseTapeHex, isLight ? 0.42 : 0.56));
+      stageCanvas.style.setProperty('--tape-a-stripe', isLight ? 'rgba(255, 255, 255, 0.92)' : 'rgba(30, 35, 52, 0.84)');
+      stageCanvas.style.setProperty('--tape-b', isLight ? 'rgba(245, 208, 122, 0.72)' : 'rgba(245, 208, 122, 0.54)');
+      stageCanvas.style.setProperty('--tape-b-stripe', isLight ? 'rgba(255, 250, 242, 0.94)' : 'rgba(34, 30, 48, 0.84)');
+      stageCanvas.style.setProperty('--tape-border', isLight ? 'rgba(15, 23, 42, 0.28)' : 'rgba(248, 250, 252, 0.26)');
+      stageCanvas.style.setProperty('--tape-shadow', isLight ? 'rgba(15, 23, 42, 0.2)' : 'rgba(0, 0, 0, 0.45)');
+    }
+
+    if (presetMeta && presetMeta.decor) {
+      stageCanvas.style.setProperty('--decor-solid', presetMeta.decor.solid);
+      stageCanvas.style.setProperty('--decor-alt', presetMeta.decor.alt);
+      stageCanvas.style.setProperty('--decor-ink', presetMeta.decor.ink);
+      stageCanvas.style.setProperty('--decor-stripe', presetMeta.decor.stripe);
+    } else {
+      stageCanvas.style.setProperty('--decor-solid', accentHex || (isLight ? '#7c5cff' : '#a78bfa'));
+      stageCanvas.style.setProperty('--decor-alt', '#f5d07a');
+      stageCanvas.style.setProperty('--decor-ink', isLight ? '#334155' : '#e2e8f0');
+      stageCanvas.style.setProperty('--decor-stripe', isLight ? '#ffffff' : '#1e2230');
     }
 
     // 1. 计算所有窗口几何
@@ -1599,9 +1848,12 @@
       const isGradBorder = win.borderColorMode === 'gradient' && bw > 0;
       const isMarquee = isGradBorder && Boolean(win.borderMarquee);
 
+      const wDecor = VALID_WINDOW_DECORS.has(win.windowDecor) ? win.windowDecor : 'none';
       frameEl.className = `mockup-frame style-${win.chromeStyle}${
         isPrimarySel ? ' is-selected' : isMultiSel ? ' is-multi-selected' : ''
-      }${isGradBorder ? ' has-gradient-border' : ''}${isMarquee ? ' is-marquee' : ''}`;
+      }${isGradBorder ? ' has-gradient-border' : ''}${isMarquee ? ' is-marquee' : ''}${
+        wDecor !== 'none' ? ` decor-${wDecor}` : ''
+      }`;
       frameEl.style.left = `${metrics.frameX}px`;
       frameEl.style.top = `${metrics.frameY}px`;
       frameEl.style.width = `${metrics.frameW}px`;
@@ -1651,11 +1903,41 @@
 
       const shadowParts = [];
       if (shadowOn) {
-        shadowParts.push(
-          isLight
-            ? '0 24px 64px rgba(15, 23, 42, 0.16), 0 6px 20px rgba(15, 23, 42, 0.08)'
-            : '0 28px 72px rgba(0, 0, 0, 0.56), 0 8px 24px rgba(0, 0, 0, 0.36)'
-        );
+        if (win.shadowStyle === 'hard') {
+          const customHardShadow = normalizeHexColor(win.shadowColor);
+          const presetHardShadow = presetMeta && presetMeta.sticker && presetMeta.sticker.shadow;
+          const hardShadowColor =
+            (customHardShadow ? hexToRgba(customHardShadow, 0.88) : null) ||
+            (isLight
+              ? (win.borderColor ? hexToRgba(win.borderColor, 0.86) : null) ||
+                presetHardShadow ||
+                'rgba(15, 23, 42, 0.78)'
+              : presetHardShadow || 'rgba(0, 0, 0, 0.72)');
+          shadowParts.push(`5px 5px 0 ${hardShadowColor}`);
+        } else {
+          shadowParts.push(
+            isLight
+              ? '0 24px 64px rgba(15, 23, 42, 0.16), 0 6px 20px rgba(15, 23, 42, 0.08)'
+              : '0 28px 72px rgba(0, 0, 0, 0.56), 0 8px 24px rgba(0, 0, 0, 0.36)'
+          );
+        }
+      }
+      if (wDecor !== 'none') {
+        const decorHex = normalizeHexColor(win.windowDecorColor);
+        if (decorHex) {
+          const tapeRgba = hexToRgba(decorHex, isLight ? 0.78 : 0.66);
+          frameEl.style.setProperty('--decor-solid', decorHex);
+          frameEl.style.setProperty('--tape-a', tapeRgba);
+          frameEl.style.setProperty('--tape-b', tapeRgba);
+        } else {
+          frameEl.style.removeProperty('--decor-solid');
+          frameEl.style.removeProperty('--tape-a');
+          frameEl.style.removeProperty('--tape-b');
+        }
+      } else {
+        frameEl.style.removeProperty('--decor-solid');
+        frameEl.style.removeProperty('--tape-a');
+        frameEl.style.removeProperty('--tape-b');
       }
       if (bGlow > 0) {
         const glowHex = isGradBorder ? g1 : win.borderColor || '#8b6eff';
@@ -1703,6 +1985,51 @@
           : 1;
         const resolvedTitleColor = hexToRgba(resolvedTitleHex, tOpacity) || resolvedTitleHex;
         floatTitleEl.style.setProperty('--title-color', resolvedTitleColor);
+
+        // 描边样式细节
+        const strokeHex = normalizeHexColor(win.titleStrokeColor);
+        if (strokeHex) floatTitleEl.style.setProperty('--title-stroke-color', strokeHex);
+        else floatTitleEl.style.removeProperty('--title-stroke-color');
+        if (win.titleStrokeWidth !== null && win.titleStrokeWidth !== undefined) {
+          floatTitleEl.style.setProperty('--title-stroke-width', `${win.titleStrokeWidth}px`);
+        } else {
+          floatTitleEl.style.removeProperty('--title-stroke-width');
+        }
+
+        // 胶囊样式细节
+        const pillBgHex = normalizeHexColor(win.titlePillBg);
+        const hasPillOpacity = win.titlePillOpacity !== null && win.titlePillOpacity !== undefined;
+        if (pillBgHex || hasPillOpacity) {
+          const defaultPillBase =
+            surfaceStyle === 'sticker'
+              ? (presetMeta && presetMeta.sticker && presetMeta.sticker.surface) || (isLight ? '#ffffff' : '#1e2230')
+              : isLight
+                ? '#ffffff'
+                : '#0d101a';
+          const defaultPillAlpha = surfaceStyle === 'sticker' ? 1 : isLight ? 0.86 : 0.84;
+          const alpha = hasPillOpacity ? clamp(Number(win.titlePillOpacity), 15, 100) / 100 : defaultPillAlpha;
+          const pillBgCss = hexToRgba(pillBgHex || defaultPillBase, alpha) || defaultPillBase;
+          floatTitleEl.style.setProperty('--title-pill-bg', pillBgCss);
+        } else {
+          floatTitleEl.style.removeProperty('--title-pill-bg');
+        }
+
+        const pillBorderHex = normalizeHexColor(win.titlePillBorder);
+        if (pillBorderHex) floatTitleEl.style.setProperty('--title-pill-border', pillBorderHex);
+        else floatTitleEl.style.removeProperty('--title-pill-border');
+
+        if (win.titlePillBorderWidth !== null && win.titlePillBorderWidth !== undefined) {
+          floatTitleEl.style.setProperty('--title-pill-bw', `${win.titlePillBorderWidth}px`);
+        } else {
+          floatTitleEl.style.removeProperty('--title-pill-bw');
+        }
+
+        if (win.titlePillRadius !== null && win.titlePillRadius !== undefined) {
+          const radVal = clamp(Number(win.titlePillRadius), 0, 32);
+          floatTitleEl.style.setProperty('--title-pill-radius', `${radVal >= 32 ? 999 : radVal}px`);
+        } else {
+          floatTitleEl.style.removeProperty('--title-pill-radius');
+        }
       }
 
       const borderEl = frameEl.querySelector('.mockup-screen-border');
@@ -1825,13 +2152,16 @@
       bgPatternOverlay.setAttribute('fill', `url(#bg-pattern-${pat})`);
       bgPatternOverlay.setAttribute('opacity', (patOpacity / 100).toFixed(2));
       bgPatternOverlay.setAttribute('visibility', 'visible');
-      bgSvg.style.color = isLight ? '#0f172a' : '#ffffff';
+      bgSvg.style.color =
+        normalizeHexColor(state.bgPatternColor) ||
+        (presetMeta && presetMeta.patternColor) ||
+        (isLight ? '#0f172a' : '#ffffff');
     } else {
       bgPatternOverlay.setAttribute('visibility', 'hidden');
       bgPatternOverlay.setAttribute('opacity', '0');
     }
 
-    bgDimOverlay.setAttribute('fill', isLight ? '#ffffff' : '#06080f');
+    bgDimOverlay.setAttribute('fill', (presetMeta && presetMeta.dimColor) || (isLight ? '#ffffff' : '#06080f'));
     bgDimOverlay.setAttribute('opacity', (state.bgDim / 100).toFixed(2));
     labelBgDim.textContent = isLight ? '背景柔白遮罩' : '背景压暗遮罩';
 
@@ -1948,7 +2278,62 @@
       toggleTitleBold.checked = win.titleBold !== false;
       toggleTitleItalic.checked = Boolean(win.titleItalic);
       inputTitlePos.value = VALID_TITLE_POS.has(win.titlePos) ? win.titlePos : 'top-left';
-      inputTitleBackdrop.value = VALID_TITLE_BACKDROP.has(win.titleBackdrop) ? win.titleBackdrop : 'none';
+      const curBackdrop = VALID_TITLE_BACKDROP.has(win.titleBackdrop) ? win.titleBackdrop : 'none';
+      inputTitleBackdrop.value = curBackdrop;
+
+      floatingOutlineOptions.hidden = curBackdrop !== 'outline';
+      if (curBackdrop === 'outline') {
+        const sc = normalizeHexColor(win.titleStrokeColor);
+        const defaultStroke = state.theme === 'light' ? '#ffffff' : '#080a12';
+        inputTitleStrokeColor.value = sc || defaultStroke;
+        if (document.activeElement !== inputTitleStrokeColorHex) {
+          inputTitleStrokeColorHex.value = sc ? sc.toUpperCase() : '';
+        }
+        resetTitleStrokeColorBtn.hidden = !sc;
+        const sw = win.titleStrokeWidth;
+        const defaultSw = state.surfaceStyle === 'sticker' ? 4 : 2;
+        inputTitleStrokeWidth.value = String(sw !== null && sw !== undefined ? sw : defaultSw);
+        valTitleStrokeWidth.textContent = sw !== null && sw !== undefined ? `${sw}px` : '自动';
+      }
+
+      floatingPillOptions.hidden = curBackdrop !== 'pill';
+      if (curBackdrop === 'pill') {
+        const pb = normalizeHexColor(win.titlePillBg);
+        const defaultPb = state.theme === 'light' ? '#ffffff' : '#0d101a';
+        inputTitlePillBg.value = pb || defaultPb;
+        if (document.activeElement !== inputTitlePillBgHex) {
+          inputTitlePillBgHex.value = pb ? pb.toUpperCase() : '';
+        }
+        resetTitlePillBgBtn.hidden = !pb;
+
+        const po = win.titlePillOpacity;
+        const defaultPo = state.surfaceStyle === 'sticker' ? 100 : state.theme === 'light' ? 86 : 84;
+        inputTitlePillOpacity.value = String(po !== null && po !== undefined ? po : defaultPo);
+        valTitlePillOpacity.textContent = po !== null && po !== undefined ? `${po}%` : '自动';
+
+        const pbr = normalizeHexColor(win.titlePillBorder);
+        const inheritedBorder =
+          (win.borderColorMode === 'gradient'
+            ? normalizeHexColor(win.borderGradStart) || '#a855f7'
+            : normalizeHexColor(win.borderColor)) || (state.theme === 'light' ? '#334155' : '#a78bfa');
+        inputTitlePillBorder.value = pbr || inheritedBorder;
+        if (document.activeElement !== inputTitlePillBorderHex) {
+          inputTitlePillBorderHex.value = pbr ? pbr.toUpperCase() : '';
+        }
+        resetTitlePillBorderBtn.hidden = !pbr;
+
+        const pbw = win.titlePillBorderWidth;
+        const defaultPbw = state.surfaceStyle === 'sticker' ? 2.5 : 1.5;
+        inputTitlePillBw.value = String(pbw !== null && pbw !== undefined ? pbw : defaultPbw);
+        valTitlePillBw.textContent =
+          pbw !== null && pbw !== undefined ? (pbw === 0 ? '无' : `${pbw}px`) : '自动';
+        fieldTitlePillBorder.hidden = pbw === 0;
+
+        const pr = win.titlePillRadius;
+        inputTitlePillRadius.value = String(pr !== null && pr !== undefined ? pr : 32);
+        valTitlePillRadius.textContent =
+          pr !== null && pr !== undefined && pr < 32 ? `${pr}px` : '全圆角';
+      }
       const curCustomFont = (win.titleCustomFont || '').trim();
       const localOptVal = curCustomFont ? `local:${curCustomFont}` : '';
       const hasLocalOpt =
@@ -1964,6 +2349,7 @@
       valTitleOx.textContent = `${ox}px`;
       inputTitleOy.value = String(oy);
       valTitleOy.textContent = `${oy}px`;
+      resetTitleOffsetBtn.hidden = ox === 0 && oy === 0;
       const tColor = normalizeHexColor(win.titleColor);
       const inheritedHex =
         (win.borderColorMode === 'gradient'
@@ -1971,6 +2357,7 @@
           : normalizeHexColor(win.borderColor)) || (state.theme === 'light' ? '#0f172a' : '#f8fafc');
       const tOpacity = Number.isFinite(Number(win.titleOpacity)) ? clamp(Number(win.titleOpacity), 10, 100) : 100;
       valTitleColor.textContent = tColor ? tColor.toUpperCase() : `跟随边框 (${inheritedHex.toUpperCase()})`;
+      resetTitleColorBtn.hidden = !tColor;
       inputTitleColor.value = tColor || inheritedHex;
       if (document.activeElement !== inputTitleColorHex) {
         inputTitleColorHex.value = tColor ? tColor.toUpperCase() : '';
@@ -2003,11 +2390,42 @@
     const bOpacity = Number.isFinite(Number(win.borderOpacity)) ? clamp(Number(win.borderOpacity), 10, 100) : 100;
     const bGlow = Number.isFinite(Number(win.borderGlow)) ? clamp(Number(win.borderGlow), 0, 32) : 0;
 
-    toggleWinShadow.checked = win.shadowEnabled !== false;
+    const shadowMode = win.shadowEnabled === false ? 'none' : win.shadowStyle === 'hard' ? 'hard' : 'soft';
+    winShadowSwitch.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.shadowMode === shadowMode);
+    });
+    fieldWinShadowColor.hidden = shadowMode !== 'hard';
+    if (shadowMode === 'hard') {
+      const shc = normalizeHexColor(win.shadowColor);
+      inputWinShadowColor.value = shc || (state.theme === 'light' ? '#334155' : '#000000');
+      if (document.activeElement !== inputWinShadowColorHex) {
+        inputWinShadowColorHex.value = shc ? shc.toUpperCase() : '';
+      }
+      resetWinShadowColorBtn.hidden = !shc;
+    }
+
+    const wDecor = VALID_WINDOW_DECORS.has(win.windowDecor) ? win.windowDecor : 'none';
+    const canDecor = win.chromeStyle === 'floating' || win.chromeStyle === 'frameless';
+    fieldWinDecor.hidden = !canDecor;
+    inputWinDecor.value = wDecor;
+    fieldWinDecorColor.hidden = !(canDecor && wDecor !== 'none');
+    if (canDecor && wDecor !== 'none') {
+      const dcolor = normalizeHexColor(win.windowDecorColor);
+      inputWinDecorColor.value = dcolor || normalizeHexColor(state.accentColor) || '#dba2ac';
+      if (document.activeElement !== inputWinDecorColorHex) {
+        inputWinDecorColorHex.value = dcolor ? dcolor.toUpperCase() : '';
+      }
+      resetWinDecorColorBtn.hidden = !dcolor;
+    }
+
+    const hasBorder = bw > 0;
     inputWinBorderWidth.value = String(bw);
-    valWinBorderWidth.textContent = bw === 0 ? '无' : `${bw}px`;
+    valWinBorderWidth.textContent = hasBorder ? `${bw}px` : '无';
+    fieldWinBorderStyle.hidden = !hasBorder || bMode === 'gradient';
     inputWinBorderStyle.value = bStyle;
     inputWinBorderStyle.disabled = bMode === 'gradient';
+    winBorderColorBlock.hidden = !hasBorder;
+    fieldWinBorderOpacity.hidden = !hasBorder;
 
     winBorderModeSwitch.querySelectorAll('.seg-btn').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.borderMode === bMode);
@@ -2028,7 +2446,7 @@
     if (document.activeElement !== inputWinBorderG1Hex) inputWinBorderG1Hex.value = g1.toUpperCase();
     inputWinBorderG2.value = g2;
     if (document.activeElement !== inputWinBorderG2Hex) inputWinBorderG2Hex.value = g2.toUpperCase();
-    winBorderGradColorsRow.style.opacity = isRainbow ? '0.45' : '1';
+    winBorderGradColorsRow.hidden = isRainbow;
     inputWinBorderGradAngle.value = String(gAngle);
     valWinBorderGradAngle.textContent = `${gAngle}°`;
     fieldWinBorderGradAngle.hidden = isMarquee;
@@ -2056,6 +2474,8 @@
 
     const media = previewMediaMap.get(win.id);
     const isVideo = Boolean(media && media.type === 'video');
+    clearMediaBtn.hidden = !media;
+    clearAllMediaBtn.hidden = previewMediaMap.size === 0;
     videoControlsRow.hidden = !isVideo;
     if (isVideo) {
       toggleMuteBtn.textContent = media.muted ? '取消静音' : '静音';
@@ -2251,8 +2671,14 @@
     const patOp = Number.isFinite(Number(state.bgPatternOpacity)) ? clamp(Number(state.bgPatternOpacity), 4, 50) : 14;
     inputBgPatternOpacity.value = String(patOp);
     valBgPatternOpacity.textContent = `${patOp}%`;
-    fieldBgPatternOpacity.style.opacity = pat === 'none' ? '0.45' : '1';
-    inputBgPatternOpacity.disabled = pat === 'none';
+    fieldBgPatternOpacity.hidden = pat === 'none';
+    const patColor = normalizeHexColor(state.bgPatternColor);
+    fieldBgPatternColor.hidden = pat === 'none';
+    inputBgPatternColor.value = patColor || (state.theme === 'light' ? '#0f172a' : '#ffffff');
+    if (document.activeElement !== inputBgPatternColorHex) {
+      inputBgPatternColorHex.value = patColor ? patColor.toUpperCase() : '';
+    }
+    resetBgPatternColorBtn.hidden = !patColor || pat === 'none';
 
     const vig = Number.isFinite(Number(state.bgVignette)) ? clamp(Number(state.bgVignette), 0, 80) : 0;
     inputBgVignette.value = String(vig);
@@ -2277,12 +2703,16 @@
     inputVersion.value = state.version;
     inputSubBadge.value = state.subBadge;
     inputBgUrl.value = state.bgUrl;
+    const hasBgImage = Boolean(normalizeBgUrl(state.bgUrl) || customBgObjectUrl);
+    fieldBgBlur.hidden = !hasBgImage;
+    clearBgBtn.hidden = !hasBgImage;
     inputBgBlur.value = String(state.bgBlur);
     valBgBlur.textContent = `${state.bgBlur}px`;
     inputBgDim.value = String(state.bgDim);
     valBgDim.textContent = `${state.bgDim}%`;
     inputSubtitleHeight.value = String(state.subtitleHeight);
     valSubtitleHeight.textContent = `${state.subtitleHeight}px`;
+    fieldSubtitleScrim.hidden = state.subtitleHeight <= 0;
     toggleSubtitleScrim.checked = state.showSubtitleScrim;
     toggleSubtitleGuide.checked = state.showSubtitleGuide;
     toggleEmptyHint.checked = state.showEmptyHint;
@@ -2290,6 +2720,10 @@
 
     themeModeSwitch.querySelectorAll('.seg-btn').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.theme === state.theme);
+    });
+    const curSurface = state.surfaceStyle === 'sticker' ? 'sticker' : 'glass';
+    surfaceStyleSwitch.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.surfaceStyle === curSurface);
     });
     document.querySelectorAll('.preset-chip').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.preset === state.preset);
@@ -3077,6 +3511,7 @@
     inputBgUrl.value = '';
     saveState();
     void saveBlobByKey(IDB_BG_KEY, file);
+    syncAppearanceInputs();
     render();
     showToast(`已应用背景图：${file.name}`);
   }
@@ -3464,6 +3899,47 @@
   inputTitleBackdrop.addEventListener('change', (e) => {
     updateSelectedWindow({ titleBackdrop: e.target.value }, false);
   });
+
+  // 描边细节事件
+  inputTitleStrokeColor.addEventListener('input', (e) => {
+    updateSelectedWindow({ titleStrokeColor: e.target.value }, false);
+  });
+  bindHexColorInput(inputTitleStrokeColorHex, (hex) => updateSelectedWindow({ titleStrokeColor: hex }, false), true);
+  resetTitleStrokeColorBtn.addEventListener('click', () => {
+    updateSelectedWindow({ titleStrokeColor: '' }, false);
+  });
+  inputTitleStrokeWidth.addEventListener('input', (e) => {
+    updateSelectedWindow({ titleStrokeWidth: Number(e.target.value) }, false);
+  });
+
+  // 胶囊底色细节事件
+  inputTitlePillBg.addEventListener('input', (e) => {
+    updateSelectedWindow({ titlePillBg: e.target.value }, false);
+  });
+  bindHexColorInput(inputTitlePillBgHex, (hex) => updateSelectedWindow({ titlePillBg: hex }, false), true);
+  resetTitlePillBgBtn.addEventListener('click', () => {
+    updateSelectedWindow({ titlePillBg: '', titlePillOpacity: null }, false);
+  });
+  inputTitlePillOpacity.addEventListener('input', (e) => {
+    updateSelectedWindow({ titlePillOpacity: Number(e.target.value) }, false);
+  });
+  inputTitlePillBorder.addEventListener('input', (e) => {
+    updateSelectedWindow({ titlePillBorder: e.target.value }, false);
+  });
+  bindHexColorInput(inputTitlePillBorderHex, (hex) => updateSelectedWindow({ titlePillBorder: hex }, false), true);
+  resetTitlePillBorderBtn.addEventListener('click', () => {
+    updateSelectedWindow({ titlePillBorder: '' }, false);
+  });
+  inputTitlePillBw.addEventListener('input', (e) => {
+    updateSelectedWindow({ titlePillBorderWidth: Number(e.target.value) }, false);
+  });
+  inputTitlePillRadius.addEventListener('input', (e) => {
+    const val = Number(e.target.value);
+    updateSelectedWindow({ titlePillRadius: val >= 32 ? null : val }, false);
+  });
+  resetTitleOffsetBtn.addEventListener('click', () => {
+    updateSelectedWindow({ titleOffsetX: 0, titleOffsetY: 0 }, false);
+  });
   // ==================== 本机字体读取（Local Font Access API + Canvas 自动检测回退） ====================
   const COMMON_SYSTEM_FONTS = [
     // 常见中文系统与设计字体
@@ -3693,8 +4169,36 @@
   });
 
   // 窗口边框与阴影事件
-  toggleWinShadow.addEventListener('change', (e) => {
-    updateSelectedWindow({ shadowEnabled: e.target.checked }, false);
+  winShadowSwitch.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    const mode = btn.dataset.shadowMode;
+    if (mode === 'none') {
+      updateSelectedWindow({ shadowEnabled: false }, false);
+    } else {
+      updateSelectedWindow({ shadowEnabled: true, shadowStyle: mode === 'hard' ? 'hard' : 'soft' }, false);
+    }
+  });
+
+  inputWinShadowColor.addEventListener('input', (e) => {
+    updateSelectedWindow({ shadowColor: e.target.value }, false);
+  });
+  bindHexColorInput(inputWinShadowColorHex, (hex) => updateSelectedWindow({ shadowColor: hex }, false), true);
+  resetWinShadowColorBtn.addEventListener('click', () => {
+    updateSelectedWindow({ shadowColor: '' }, false);
+  });
+
+  inputWinDecor.addEventListener('change', (e) => {
+    const d = VALID_WINDOW_DECORS.has(e.target.value) ? e.target.value : 'none';
+    updateSelectedWindow({ windowDecor: d }, false);
+  });
+
+  inputWinDecorColor.addEventListener('input', (e) => {
+    updateSelectedWindow({ windowDecorColor: e.target.value }, false);
+  });
+  bindHexColorInput(inputWinDecorColorHex, (hex) => updateSelectedWindow({ windowDecorColor: hex }, false), true);
+  resetWinDecorColorBtn.addEventListener('click', () => {
+    updateSelectedWindow({ windowDecorColor: '' }, false);
   });
 
   inputWinBorderWidth.addEventListener('input', (e) => {
@@ -4013,6 +4517,9 @@
     updateState({ bgPattern: p === 'grid' || p === 'dots' || p === 'diagonal' ? p : 'none' });
   });
   inputBgPatternOpacity.addEventListener('input', (e) => updateState({ bgPatternOpacity: Number(e.target.value) }));
+  inputBgPatternColor.addEventListener('input', (e) => updateState({ bgPatternColor: e.target.value }));
+  bindHexColorInput(inputBgPatternColorHex, (hex) => updateState({ bgPatternColor: hex }), true);
+  resetBgPatternColorBtn.addEventListener('click', () => updateState({ bgPatternColor: '' }));
   inputBgVignette.addEventListener('input', (e) => updateState({ bgVignette: Number(e.target.value) }));
 
   // 全部窗口一键风格预设
@@ -4020,7 +4527,9 @@
     const btn = e.target.closest('[data-win-preset]');
     if (!btn || !state.windows.length) return;
     const kind = btn.dataset.winPreset;
+    const isLight = state.theme === 'light';
     const accent = normalizeHexColor(state.accentColor) || '#a78bfa';
+    const presetMeta = state.bgMode === 'preset' ? PRESET_META[state.preset] || null : null;
     pushUndoSnapshot();
     const styleMap = {
       'classic-macos': {
@@ -4035,6 +4544,8 @@
         borderOpacity: 100,
         borderGlow: 0,
         shadowEnabled: true,
+        shadowStyle: 'soft',
+        windowDecor: 'none',
       },
       'clean-frameless': {
         chromeStyle: 'frameless',
@@ -4048,6 +4559,8 @@
         borderOpacity: 75,
         borderGlow: 0,
         shadowEnabled: true,
+        shadowStyle: 'soft',
+        windowDecor: 'none',
       },
       'neon-glow': {
         chromeStyle: 'frameless',
@@ -4061,6 +4574,8 @@
         borderOpacity: 90,
         borderGlow: 18,
         shadowEnabled: true,
+        shadowStyle: 'soft',
+        windowDecor: 'none',
       },
       'marquee-flow': {
         chromeStyle: 'frameless',
@@ -4077,6 +4592,8 @@
         borderOpacity: 95,
         borderGlow: 14,
         shadowEnabled: true,
+        shadowStyle: 'soft',
+        windowDecor: 'none',
       },
       'floating-tag': {
         chromeStyle: 'floating',
@@ -4090,6 +4607,8 @@
         borderOpacity: 85,
         borderGlow: 0,
         shadowEnabled: true,
+        shadowStyle: 'soft',
+        windowDecor: 'none',
         titlePos: 'top-left',
         titleBackdrop: 'none',
         titleBold: true,
@@ -4108,12 +4627,52 @@
         borderOpacity: 100,
         borderGlow: 14,
         shadowEnabled: true,
+        shadowStyle: 'soft',
+        windowDecor: 'none',
+      },
+      'sticker-journal': {
+        chromeStyle: 'floating',
+        radius: 18,
+        borderWidth: 4,
+        borderStyle: 'solid',
+        borderColorMode: 'solid',
+        borderColor: (presetMeta && presetMeta.sticker && presetMeta.sticker.ink) || (isLight ? '#334155' : '#64748b'),
+        borderMarquee: false,
+        borderMarqueeRainbow: false,
+        borderOpacity: 100,
+        borderGlow: 0,
+        shadowEnabled: true,
+        shadowStyle: 'hard',
+        windowDecor: 'tape',
+        titlePos: 'top-left',
+        titleBackdrop: 'pill',
+        titleFont: '"YouYuan", "PingFang SC", "Microsoft YaHei UI", sans-serif',
+        titleFontSize: 26,
+        titleLetterSpacing: 2,
+        titleBold: true,
+        titleColor:
+          normalizeHexColor(state.accentColor) ||
+          (presetMeta && presetMeta.sticker && presetMeta.sticker.accent) ||
+          (isLight ? '#7c5cff' : '#f8fafc'),
+        titleOpacity: 100,
       },
     };
     const patch = styleMap[kind];
     if (!patch) return;
+    const clearOverrides = {
+      titleStrokeColor: '',
+      titleStrokeWidth: null,
+      titlePillBg: '',
+      titlePillOpacity: null,
+      titlePillBorder: '',
+      titlePillBorderWidth: null,
+      titlePillRadius: null,
+      shadowColor: '',
+      windowDecorColor: '',
+    };
+    state.surfaceStyle = kind === 'sticker-journal' ? 'sticker' : 'glass';
     state.windows.forEach((w) => {
-      Object.assign(w, patch);
+      Object.assign(w, clearOverrides, patch);
       if (patch.chromeStyle === 'floating' && !String(w.windowTitle || '').trim()) {
         w.windowTitle = w.name || 'MAIN';
       }
@@ -4148,6 +4707,12 @@
     const btn = e.target.closest('.seg-btn');
     if (!btn) return;
     updateState({ theme: btn.dataset.theme === 'light' ? 'light' : 'dark' });
+  });
+
+  surfaceStyleSwitch.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    updateState({ surfaceStyle: btn.dataset.surfaceStyle === 'sticker' ? 'sticker' : 'glass' });
   });
 
   inputBgFile.addEventListener('change', (e) => {
@@ -4953,6 +5518,7 @@
       const savedBg = await loadBlobByKey(IDB_BG_KEY);
       if (savedBg && !state.bgUrl) {
         customBgObjectUrl = URL.createObjectURL(savedBg);
+        syncAppearanceInputs();
         render();
       }
     }

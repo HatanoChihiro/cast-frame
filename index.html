@@ -64,6 +64,17 @@
             <stop offset="100%" stop-color="#0c0d11" />
           </linearGradient>
 
+          <linearGradient id="preset-blueberry-night" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1d1724" />
+            <stop offset="52%" stop-color="#241c2d" />
+            <stop offset="100%" stop-color="#2a2135" />
+          </linearGradient>
+          <radialGradient id="preset-blueberry-night-glow" cx="78%" cy="18%" r="65%">
+            <stop offset="0%" stop-color="#d694a3" stop-opacity="0.26" />
+            <stop offset="55%" stop-color="#b59ad6" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#1d1724" stop-opacity="0" />
+          </radialGradient>
+
           <!-- 亮色预设渐变 -->
           <linearGradient id="preset-mist-violet" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#f6f5ff" />
@@ -113,6 +124,17 @@
             <stop offset="0%" stop-color="#f8f9fb" />
             <stop offset="100%" stop-color="#eceff4" />
           </linearGradient>
+
+          <linearGradient id="preset-strawberry-cream" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff9f5" />
+            <stop offset="52%" stop-color="#ffefe6" />
+            <stop offset="100%" stop-color="#ffe4d8" />
+          </linearGradient>
+          <radialGradient id="preset-strawberry-cream-glow" cx="78%" cy="18%" r="65%">
+            <stop offset="0%" stop-color="#c87d87" stop-opacity="0.20" />
+            <stop offset="55%" stop-color="#f5d07a" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#fff9f5" stop-opacity="0" />
+          </radialGradient>
 
           <!-- 底部字幕托底渐变（深色/亮色各一套） -->
           <linearGradient id="subtitle-scrim-grad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -276,11 +298,11 @@
       </div>
     </div>
 
-    <!-- 分页标签：按工作流顺序 模板 → 窗口 → 外观 → 输出 -->
+    <!-- 分页标签：按工作流顺序 模板 → 外观 → 窗口 → 输出 -->
     <nav class="drawer-tabs" id="drawer-tabs" role="tablist">
       <button type="button" class="drawer-tab is-active" data-tab="templates" role="tab">模板</button>
-      <button type="button" class="drawer-tab" data-tab="windows" role="tab">窗口</button>
       <button type="button" class="drawer-tab" data-tab="appearance" role="tab">外观</button>
+      <button type="button" class="drawer-tab" data-tab="windows" role="tab">窗口</button>
       <button type="button" class="drawer-tab" data-tab="obs" role="tab">输出</button>
     </nav>
 
@@ -476,10 +498,76 @@
                     <span>文字样式</span>
                     <select id="input-title-backdrop">
                       <option value="none">纯文字（贴边）</option>
-                      <option value="outline">深色描边</option>
+                      <option value="outline">文字描边</option>
                       <option value="pill">胶囊底色</option>
                     </select>
                   </label>
+                </div>
+
+                <div class="sub-box" id="floating-outline-options" hidden>
+                  <div class="theme-mode-row">
+                    <span class="theme-mode-label">描边颜色</span>
+                    <div class="inline-color-control">
+                      <label class="color-picker-wrap" title="自定义描边颜色">
+                        <input id="input-title-stroke-color" type="color" value="#080a12" />
+                      </label>
+                      <input id="input-title-stroke-color-hex" class="hex-input hex-input-inline" type="text" maxlength="7" spellcheck="false" placeholder="自动" />
+                      <button type="button" class="btn btn-ghost btn-xs" id="reset-title-stroke-color-btn">自动</button>
+                    </div>
+                  </div>
+                  <label class="field">
+                    <div class="field-label-row">
+                      <span>描边粗细</span>
+                      <span id="val-title-stroke-width" class="field-value">自动</span>
+                    </div>
+                    <input id="input-title-stroke-width" type="range" min="1" max="10" step="1" value="2" />
+                  </label>
+                </div>
+
+                <div class="sub-box" id="floating-pill-options" hidden>
+                  <div class="theme-mode-row">
+                    <span class="theme-mode-label">胶囊底色</span>
+                    <div class="inline-color-control">
+                      <label class="color-picker-wrap" title="自定义胶囊底色">
+                        <input id="input-title-pill-bg" type="color" value="#0d101a" />
+                      </label>
+                      <input id="input-title-pill-bg-hex" class="hex-input hex-input-inline" type="text" maxlength="7" spellcheck="false" placeholder="自动" />
+                      <button type="button" class="btn btn-ghost btn-xs" id="reset-title-pill-bg-btn">自动</button>
+                    </div>
+                  </div>
+                  <label class="field">
+                    <div class="field-label-row">
+                      <span>底色不透明度</span>
+                      <span id="val-title-pill-opacity" class="field-value">自动</span>
+                    </div>
+                    <input id="input-title-pill-opacity" type="range" min="15" max="100" step="5" value="85" />
+                  </label>
+                  <div class="theme-mode-row" id="field-title-pill-border">
+                    <span class="theme-mode-label">胶囊边框</span>
+                    <div class="inline-color-control">
+                      <label class="color-picker-wrap" title="自定义胶囊边框颜色">
+                        <input id="input-title-pill-border" type="color" value="#a78bfa" />
+                      </label>
+                      <input id="input-title-pill-border-hex" class="hex-input hex-input-inline" type="text" maxlength="7" spellcheck="false" placeholder="跟随边框" />
+                      <button type="button" class="btn btn-ghost btn-xs" id="reset-title-pill-border-btn">跟随</button>
+                    </div>
+                  </div>
+                  <div class="field-row">
+                    <label class="field">
+                      <div class="field-label-row">
+                        <span>边框粗细</span>
+                        <span id="val-title-pill-bw" class="field-value">自动</span>
+                      </div>
+                      <input id="input-title-pill-bw" type="range" min="0" max="6" step="0.5" value="1.5" />
+                    </label>
+                    <label class="field">
+                      <div class="field-label-row">
+                        <span>胶囊圆角</span>
+                        <span id="val-title-pill-radius" class="field-value">全圆角</span>
+                      </div>
+                      <input id="input-title-pill-radius" type="range" min="0" max="32" step="1" value="32" />
+                    </label>
+                  </div>
                 </div>
 
                 <div class="field">
@@ -523,6 +611,10 @@
                   </label>
                 </div>
 
+                <div class="field-label-row">
+                  <span>位置偏移</span>
+                  <button type="button" class="btn btn-ghost btn-xs" id="reset-title-offset-btn" hidden>偏移归零</button>
+                </div>
                 <div class="field-row">
                   <label class="field">
                     <div class="field-label-row">
@@ -579,19 +671,13 @@
           <details class="collapsible-box">
             <summary class="collapsible-summary">圆角、边框与阴影</summary>
             <div class="collapsible-content">
-              <div class="section-header-row">
-                <label class="field" style="flex:1">
-                  <div class="field-label-row">
-                    <span>窗口圆角</span>
-                    <span id="val-win-radius" class="field-value">14px</span>
-                  </div>
-                  <input id="input-win-radius" type="range" min="0" max="36" step="1" value="14" />
-                </label>
-                <label class="mini-switch" style="margin-top:14px">
-                  <input id="toggle-win-shadow" type="checkbox" checked />
-                  <span>阴影</span>
-                </label>
-              </div>
+              <label class="field">
+                <div class="field-label-row">
+                  <span>窗口圆角</span>
+                  <span id="val-win-radius" class="field-value">14px</span>
+                </div>
+                <input id="input-win-radius" type="range" min="0" max="36" step="1" value="14" />
+              </label>
 
               <div class="field-row">
                 <label class="field">
@@ -601,7 +687,7 @@
                   </div>
                   <input id="input-win-border-width" type="range" min="0" max="10" step="1" value="1" />
                 </label>
-                <label class="field field-sm">
+                <label class="field field-sm" id="field-win-border-style">
                   <span>线型</span>
                   <select id="input-win-border-style">
                     <option value="solid">实线</option>
@@ -612,13 +698,14 @@
               </div>
 
               <div class="field">
-                <div class="field-label-row">
-                  <span>边框色彩</span>
-                  <div class="segmented-control" id="win-border-mode-switch">
-                    <button type="button" class="seg-btn is-active" data-border-mode="solid">纯色</button>
-                    <button type="button" class="seg-btn" data-border-mode="gradient">渐变</button>
+                <div id="win-border-color-block" class="stack-fields">
+                  <div class="field-label-row">
+                    <span>边框色彩</span>
+                    <div class="segmented-control" id="win-border-mode-switch">
+                      <button type="button" class="seg-btn is-active" data-border-mode="solid">纯色</button>
+                      <button type="button" class="seg-btn" data-border-mode="gradient">渐变</button>
+                    </div>
                   </div>
-                </div>
 
                 <!-- 纯色边框面板 -->
                 <div id="win-border-solid-panel" class="stack-fields">
@@ -701,9 +788,10 @@
                     </label>
                   </div>
                 </div>
+                </div>
 
                 <div class="field-row" style="margin-top:4px">
-                  <label class="field">
+                  <label class="field" id="field-win-border-opacity">
                     <div class="field-label-row">
                       <span>边框不透明度</span>
                       <span id="val-win-border-opacity" class="field-value">100%</span>
@@ -717,6 +805,49 @@
                     </div>
                     <input id="input-win-border-glow" type="range" min="0" max="32" step="2" value="0" />
                   </label>
+                </div>
+              </div>
+
+              <div class="sub-box">
+                <div class="theme-mode-row">
+                  <span class="theme-mode-label">窗口阴影</span>
+                  <div class="segmented-control" id="win-shadow-switch">
+                    <button type="button" class="seg-btn" data-shadow-mode="none">关闭</button>
+                    <button type="button" class="seg-btn is-active" data-shadow-mode="soft">柔和</button>
+                    <button type="button" class="seg-btn" data-shadow-mode="hard">硬边</button>
+                  </div>
+                </div>
+                <div class="theme-mode-row" id="field-win-shadow-color" hidden>
+                  <span class="theme-mode-label">阴影颜色</span>
+                  <div class="inline-color-control">
+                    <label class="color-picker-wrap" title="自定义硬边阴影颜色">
+                      <input id="input-win-shadow-color" type="color" value="#334155" />
+                    </label>
+                    <input id="input-win-shadow-color-hex" class="hex-input hex-input-inline" type="text" maxlength="7" spellcheck="false" placeholder="自动" />
+                    <button type="button" class="btn btn-ghost btn-xs" id="reset-win-shadow-color-btn">自动</button>
+                  </div>
+                </div>
+                <div class="theme-mode-row" id="field-win-decor">
+                  <span class="theme-mode-label">顶部装饰</span>
+                  <select id="input-win-decor" class="inline-select">
+                    <option value="none">无</option>
+                    <option value="tape">斜纹胶带</option>
+                    <option value="corners">双角胶带</option>
+                    <option value="pin">圆头图钉</option>
+                    <option value="clip">回形针</option>
+                    <option value="dots">糖果圆贴</option>
+                    <option value="ribbon">书签丝带</option>
+                  </select>
+                </div>
+                <div class="theme-mode-row" id="field-win-decor-color" hidden>
+                  <span class="theme-mode-label">装饰颜色</span>
+                  <div class="inline-color-control">
+                    <label class="color-picker-wrap" title="自定义顶部装饰颜色">
+                      <input id="input-win-decor-color" type="color" value="#dba2ac" />
+                    </label>
+                    <input id="input-win-decor-color-hex" class="hex-input hex-input-inline" type="text" maxlength="7" spellcheck="false" placeholder="自动" />
+                    <button type="button" class="btn btn-ghost btn-xs" id="reset-win-decor-color-btn">自动</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -745,14 +876,21 @@
 
       <!-- ==================== TAB 3: 整体外观设计 ==================== -->
       <div class="tab-panel" data-tab-panel="appearance">
-        <!-- 全局主题与品牌强调色 -->
+        <!-- 全局风格与品牌强调色 -->
         <section class="panel-section">
-          <h3>整体主题与强调色</h3>
+          <h3>整体风格与强调色</h3>
           <div class="theme-mode-row">
-            <span class="theme-mode-label">界面磨砂外观</span>
+            <span class="theme-mode-label">界面明暗</span>
             <div class="segmented-control" id="theme-mode-switch">
-              <button type="button" class="seg-btn is-active" data-theme="dark">深色磨砂</button>
-              <button type="button" class="seg-btn" data-theme="light">浅色磨砂</button>
+              <button type="button" class="seg-btn is-active" data-theme="dark">深色</button>
+              <button type="button" class="seg-btn" data-theme="light">浅色</button>
+            </div>
+          </div>
+          <div class="theme-mode-row">
+            <span class="theme-mode-label">画布质感</span>
+            <div class="segmented-control" id="surface-style-switch">
+              <button type="button" class="seg-btn is-active" data-surface-style="glass">磨砂玻璃</button>
+              <button type="button" class="seg-btn" data-surface-style="sticker">手账贴纸</button>
             </div>
           </div>
           <div class="field">
@@ -773,12 +911,24 @@
               <input id="input-accent-color-hex" class="hex-input hex-input-inline" type="text" maxlength="7" spellcheck="false" placeholder="#8B6EFF" title="直接输入 #HEX 色号" />
             </div>
           </div>
+          <div class="sub-box">
+            <span class="sub-box-title">窗口一键风格</span>
+            <div class="global-style-grid" id="global-window-style-presets">
+              <button type="button" class="btn btn-ghost btn-sm" data-win-preset="classic-macos">经典 macOS</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-win-preset="clean-frameless">极简无框</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-win-preset="floating-tag">外置大字标</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-win-preset="sticker-journal">手账贴纸风</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-win-preset="neon-glow">霓虹发光</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-win-preset="marquee-flow">流光跑马灯</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-win-preset="rgb-marquee">RGB 彩虹框</button>
+            </div>
+          </div>
         </section>
 
-        <!-- 背景设计 -->
+        <!-- 背景画面 -->
         <section class="panel-section">
           <div class="section-header-row">
-            <h3>背景画面设计</h3>
+            <h3>背景画面</h3>
             <div class="segmented-control" id="bg-mode-switch">
               <button type="button" class="seg-btn is-active" data-bg-mode="preset">预设</button>
               <button type="button" class="seg-btn" data-bg-mode="gradient">渐变</button>
@@ -790,19 +940,21 @@
           <div id="bg-mode-preset-panel" class="stack-fields">
             <div class="preset-group-label">深色主题</div>
             <div class="preset-grid" id="preset-grid">
-              <button type="button" class="preset-chip" data-preset="obsidian" data-theme="dark">黑曜紫</button>
-              <button type="button" class="preset-chip" data-preset="midnight" data-theme="dark">深空蓝</button>
-              <button type="button" class="preset-chip" data-preset="aurora" data-theme="dark">极光靛</button>
-              <button type="button" class="preset-chip" data-preset="warm" data-theme="dark">暖墨金</button>
-              <button type="button" class="preset-chip" data-preset="matte" data-theme="dark">纯暗灰</button>
+              <button type="button" class="preset-chip" data-preset="obsidian" data-theme="dark" style="--chip-dot:linear-gradient(135deg,#27224a,#7c5cff)">黑曜紫</button>
+              <button type="button" class="preset-chip" data-preset="midnight" data-theme="dark" style="--chip-dot:linear-gradient(135deg,#163052,#38bdf8)">深空蓝</button>
+              <button type="button" class="preset-chip" data-preset="aurora" data-theme="dark" style="--chip-dot:linear-gradient(135deg,#14364a,#2dd4bf)">极光靛</button>
+              <button type="button" class="preset-chip" data-preset="warm" data-theme="dark" style="--chip-dot:linear-gradient(135deg,#32241a,#f59e0b)">暖墨金</button>
+              <button type="button" class="preset-chip" data-preset="matte" data-theme="dark" style="--chip-dot:linear-gradient(135deg,#262933,#0c0d11)">纯暗灰</button>
+              <button type="button" class="preset-chip" data-preset="blueberry-night" data-theme="dark" style="--chip-dot:linear-gradient(135deg,#2a2135,#d694a3)">蓝莓可可</button>
             </div>
             <div class="preset-group-label">亮色主题</div>
             <div class="preset-grid" id="preset-grid-light">
-              <button type="button" class="preset-chip" data-preset="mist-violet" data-theme="light">晨雾紫</button>
-              <button type="button" class="preset-chip" data-preset="cream-paper" data-theme="light">奶油纸</button>
-              <button type="button" class="preset-chip" data-preset="sky-breeze" data-theme="light">晴空蓝</button>
-              <button type="button" class="preset-chip" data-preset="celadon-mint" data-theme="light">青瓷绿</button>
-              <button type="button" class="preset-chip" data-preset="pure-alabaster" data-theme="light">极简白</button>
+              <button type="button" class="preset-chip" data-preset="mist-violet" data-theme="light" style="--chip-dot:linear-gradient(135deg,#f6f5ff,#c4b5fd)">晨雾紫</button>
+              <button type="button" class="preset-chip" data-preset="cream-paper" data-theme="light" style="--chip-dot:linear-gradient(135deg,#fdfaf5,#f5d0a9)">奶油纸</button>
+              <button type="button" class="preset-chip" data-preset="sky-breeze" data-theme="light" style="--chip-dot:linear-gradient(135deg,#f3f9ff,#93c5fd)">晴空蓝</button>
+              <button type="button" class="preset-chip" data-preset="celadon-mint" data-theme="light" style="--chip-dot:linear-gradient(135deg,#f2fbf8,#6ee7b7)">青瓷绿</button>
+              <button type="button" class="preset-chip" data-preset="pure-alabaster" data-theme="light" style="--chip-dot:linear-gradient(135deg,#ffffff,#cbd5e1)">极简白</button>
+              <button type="button" class="preset-chip" data-preset="strawberry-cream" data-theme="light" style="--chip-dot:linear-gradient(135deg,#fff9f5,#e598a6)">奶油草莓</button>
             </div>
           </div>
 
@@ -851,33 +1003,46 @@
           </div>
 
           <!-- 纹理与暗角 -->
-          <div class="sub-box">
-            <div class="field">
-              <span>背景纹理叠加</span>
-              <div class="segmented-control segmented-control-4" id="bg-pattern-switch">
-                <button type="button" class="seg-btn is-active" data-pattern="none">无</button>
-                <button type="button" class="seg-btn" data-pattern="grid">细网格</button>
-                <button type="button" class="seg-btn" data-pattern="dots">点阵</button>
-                <button type="button" class="seg-btn" data-pattern="diagonal">斜纹</button>
+          <details class="collapsible-box">
+            <summary class="collapsible-summary">纹理与暗角</summary>
+            <div class="collapsible-content">
+              <div class="field">
+                <span>背景纹理叠加</span>
+                <div class="segmented-control segmented-control-4" id="bg-pattern-switch">
+                  <button type="button" class="seg-btn is-active" data-pattern="none">无</button>
+                  <button type="button" class="seg-btn" data-pattern="grid">细网格</button>
+                  <button type="button" class="seg-btn" data-pattern="dots">点阵</button>
+                  <button type="button" class="seg-btn" data-pattern="diagonal">斜纹</button>
+                </div>
+              </div>
+              <div class="theme-mode-row" id="field-bg-pattern-color">
+                <span class="theme-mode-label">纹理颜色</span>
+                <div class="inline-color-control">
+                  <label class="color-picker-wrap" title="自定义纹理颜色">
+                    <input id="input-bg-pattern-color" type="color" value="#ffffff" />
+                  </label>
+                  <input id="input-bg-pattern-color-hex" class="hex-input hex-input-inline" type="text" maxlength="7" spellcheck="false" placeholder="自动" />
+                  <button type="button" class="btn btn-ghost btn-xs" id="reset-bg-pattern-color-btn">自动</button>
+                </div>
+              </div>
+              <div class="field-row">
+                <label class="field" id="field-bg-pattern-opacity">
+                  <div class="field-label-row">
+                    <span>纹理不透明度</span>
+                    <span id="val-bg-pattern-opacity" class="field-value">14%</span>
+                  </div>
+                  <input id="input-bg-pattern-opacity" type="range" min="4" max="50" step="2" value="14" />
+                </label>
+                <label class="field">
+                  <div class="field-label-row">
+                    <span>画布暗角</span>
+                    <span id="val-bg-vignette" class="field-value">0%</span>
+                  </div>
+                  <input id="input-bg-vignette" type="range" min="0" max="80" step="2" value="0" />
+                </label>
               </div>
             </div>
-            <div class="field-row">
-              <label class="field" id="field-bg-pattern-opacity">
-                <div class="field-label-row">
-                  <span>纹理不透明度</span>
-                  <span id="val-bg-pattern-opacity" class="field-value">14%</span>
-                </div>
-                <input id="input-bg-pattern-opacity" type="range" min="4" max="50" step="2" value="14" />
-              </label>
-              <label class="field">
-                <div class="field-label-row">
-                  <span>画布暗角</span>
-                  <span id="val-bg-vignette" class="field-value">0%</span>
-                </div>
-                <input id="input-bg-vignette" type="range" min="0" max="80" step="2" value="0" />
-              </label>
-            </div>
-          </div>
+          </details>
 
           <!-- 自定义图片叠加 -->
           <details class="collapsible-box">
@@ -898,7 +1063,7 @@
                 </div>
               </label>
               <div class="field-row">
-                <label class="field">
+                <label class="field" id="field-bg-blur">
                   <div class="field-label-row">
                     <span>背景模糊度</span>
                     <span id="val-bg-blur" class="field-value">0px</span>
@@ -915,19 +1080,6 @@
               </div>
             </div>
           </details>
-        </section>
-
-        <!-- 一键全局窗口风格 -->
-        <section class="panel-section">
-          <h3>全部窗口一键风格</h3>
-          <div class="global-style-grid" id="global-window-style-presets">
-            <button type="button" class="btn btn-ghost btn-sm" data-win-preset="classic-macos">经典 macOS</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-win-preset="clean-frameless">极简无框</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-win-preset="neon-glow">霓虹发光</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-win-preset="marquee-flow">流光跑马灯</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-win-preset="floating-tag">外置大字标</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-win-preset="rgb-marquee">RGB 彩虹框</button>
-          </div>
         </section>
 
         <!-- 顶部标题栏 -->
@@ -994,7 +1146,7 @@
             </div>
             <input id="input-subtitle-height" type="range" min="0" max="200" step="2" value="104" />
           </label>
-          <label class="toggle-item">
+          <label class="toggle-item" id="field-subtitle-scrim">
             <input id="toggle-subtitle-scrim" type="checkbox" checked />
             <span>底部字幕渐变托底（增强字幕可读性）</span>
           </label>

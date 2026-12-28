@@ -37,12 +37,12 @@
   - **灵活比例锁定**：支持 `16:9`、`4:3`、`1:1`、`9:16`、`自由比例` 及 **`锁定当前比例`**。
   - 支持 **`Ctrl + Z` 撤销（25 步）**、`Ctrl + D` 复制、`Delete` 删除与方向键 `1px` / `10px` 精调。
 - **窗口标题、本机字体与边框定制**
-  - **4 种窗口样式**：`macOS` 磨砂顶栏、`Windows` 极简顶栏、**`外置标题`**（贴边大字排版，支持 6 锚点、XY 偏移、自动检测本机字体 + `queryLocalFonts` 读取全部系统字体、字号/字距/粗斜体、纯文字/深色描边/胶囊底色、颜色自动跟随边框）、`无标题`。
-  - **边框与阴影**：独立调节圆角（`0~36px`）、边框粗细（`0~10px`）、线型（实线/虚线/双线）、颜色与不透明度、霓虹外发光（`0~32px`）与阴影开关。
+  - **4 种窗口样式**：`macOS` 磨砂顶栏、`Windows` 极简顶栏、**`外置标题`**（贴边大字排版，支持 6 锚点、XY 偏移与一键归零、自动检测本机字体 + `queryLocalFonts` 读取全部系统字体、字号/字距/粗斜体、颜色自动跟随边框；支持 **`文字描边`** 自定义描边色/粗细、**`胶囊底色`** 自定义底色/不透明度/边框色/粗细/圆角）、`无标题`。
+  - **边框、阴影与顶部装饰**：独立调节圆角（`0~36px`）、边框粗细（`0~10px`）、线型（实线/虚线/双线）、纯色/渐变/流光跑马灯/RGB 彩虹框、不透明度与霓虹外发光（`0~32px`）；支持 **`关闭 / 柔和 / 硬边`** 阴影（硬边阴影可自定义颜色）；内置 **6 款纯 CSS 手账顶部装饰**（斜纹胶带 / 双角胶带 / 圆头图钉 / 回形针 / 糖果圆贴 / 书签丝带，可自定义装饰色）。
   - **样式批量复用**：支持单窗口 **「复制/粘贴样式」**（保持各自大小位置不变）、**「样式应用到全部」** 与 **「统一设置全部」** 实时同步开关。
 - **内置模板与自定义模板库**
   - 内置 6 套横/竖屏常用模板，支持保存、覆盖更新、重命名、删除自定义模板，以及 **JSON 导出 / 导入** 备份迁移。
-  - 内置 5 款深色 + 5 款亮色磨砂主题，支持自定义背景图（模糊 + 遮罩）、可隐藏顶栏、底部字幕留白与参考线。
+  - 内置 **6 款深色 + 6 款亮色配色预设**，支持 **「磨砂玻璃 / 手账贴纸」** 双画布质感、自定义渐变/纯色背景、可调色背景纹理（细网格/点阵/斜纹）与暗角、自定义背景图（模糊 + 遮罩）、可隐藏顶栏、底部字幕留白与参考线。
 - **浏览器排版 → OBS 无缝联动**
   - **智能运行环境识别**：在浏览器本地打开时右侧控制台默认常驻且画布自动避让；在 OBS 浏览器源或 `?cfg=` 链接中自动隐藏设置栏，纯净满屏输出。
   - **自包含场景链接（`?cfg=...`）**：任意模板或当前排版可一键复制为独立链接，OBS 多场景完全隔离、互不覆盖。
@@ -92,12 +92,12 @@ Designed for **OBS Studio**, **Streamlabs**, **PRISM Live**, **vMix**, and any b
   - **25-step Undo (`Ctrl + Z`)**, `Ctrl + D` duplicate, `Delete` remove, and arrow-key `1px` / `10px` nudging.
 - **Window Title, Typography & Border Customization**
   - **4 window chrome styles**: `macOS` frosted bar, `Windows` minimal bar, **`Floating Edge Title`** (stream-overlay style bold typography sitting along any border edge), and `Frameless`.
-  - **Floating title customization**: 6 anchor positions, X/Y pixel offsets, auto-detected system fonts + Local Font Access API (`queryLocalFonts`), font size, letter spacing, bold/italic, color (auto-matches border or custom), and backdrop (`Plain` / `Outline` / `Frosted Pill`).
-  - **Borders & shadows**: per-window corner radius (`0–36px`), border width (`0–10px`), line style (`solid` / `dashed` / `double`), color & opacity, outer neon glow (`0–32px`), and drop-shadow toggle.
+  - **Floating title customization**: 6 anchor positions, X/Y pixel offsets with one-click reset, auto-detected system fonts + Local Font Access API (`queryLocalFonts`), font size, letter spacing, bold/italic, color (auto-matches border or custom), and backdrop (`Plain` / `Outlined` with custom stroke color & width / `Pill` with custom fill, opacity, border color, width & radius).
+  - **Borders, shadows & top decorations**: per-window corner radius (`0–36px`), border width (`0–10px`), line style (`solid` / `dashed` / `double`), solid/gradient/marquee/RGB rainbow borders, opacity, outer neon glow (`0–32px`), **`Off / Soft / Hard`** shadow modes (custom hard-shadow color), and **6 pure-CSS top journal decorations** (`Washi Tape` / `Corner Tapes` / `Pushpin` / `Paperclip` / `Sticker Dots` / `Ribbon Tab` with custom decor color).
   - **Style brush**: one-click **Copy / Paste Style** (preserving geometry & titles), **Apply Style to All**, and live **Sync All Windows** toggle.
 - **Built-In & Custom Scene Templates**
   - Ships with **6 ready-to-use templates** plus full custom template saving, updating, renaming, deleting, and **JSON Import / Export**.
-  - **5 Dark + 5 Light frosted-glass themes**, custom background images (blur + dim/soft-white overlay), toggleable top title bar, and bottom subtitle safe-zone guides.
+  - **6 Dark + 6 Light color presets**, dual **`Frosted Glass` / `Sticker Journal`** surface styles, custom gradient/solid backgrounds, colorable pattern overlays (`Grid` / `Dots` / `Diagonal`) & vignette, custom background images (blur + dim/soft-white overlay), toggleable top title bar, and bottom subtitle safe-zone guides.
 - **Browser Editor → OBS Seamless Workflow**
   - **Auto-docked editor in browser, pure output in OBS**: control drawer stays docked on the right in Chrome/Edge (auto-scaling the canvas so nothing is covered) and automatically hides inside OBS or `?cfg=` links.
   - **Self-contained scene URLs (`?cfg=...`)**: copy any template or live layout as a standalone URL—each OBS scene is 100% isolated with zero storage conflicts.

@@ -19,6 +19,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html,
 body {
   margin: 0;
@@ -559,17 +563,17 @@ body {
 }
 
 .mockup-floating-title.backdrop-outline {
-  -webkit-text-stroke: 2px rgba(8, 10, 18, 0.72);
+  -webkit-text-stroke: var(--title-stroke-width, 2px) var(--title-stroke-color, rgba(8, 10, 18, 0.72));
   paint-order: stroke fill;
   text-shadow: 0 3px 10px rgba(0, 0, 0, 0.42);
 }
 
 .mockup-floating-title.backdrop-pill {
   padding: 5px 14px;
-  border-radius: 999px;
+  border-radius: var(--title-pill-radius, 999px);
   line-height: 1.1;
-  background: rgba(13, 16, 26, 0.84);
-  border: 1.5px solid var(--win-border-color, rgba(255, 255, 255, 0.2));
+  background: var(--title-pill-bg, rgba(13, 16, 26, 0.84));
+  border: var(--title-pill-bw, 1.5px) solid var(--title-pill-border, var(--win-border-color, rgba(255, 255, 255, 0.2)));
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
@@ -1659,12 +1663,17 @@ input[type="range"] {
 
 .preset-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 6px;
 }
 
 .preset-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   height: 30px;
+  padding: 0 8px;
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.05);
@@ -1672,6 +1681,16 @@ input[type="range"] {
   font-size: 12px;
   cursor: pointer;
   transition: all 0.15s ease;
+}
+
+.preset-chip::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--chip-dot, #64748b);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
 }
 
 .preset-chip:hover {
@@ -1909,6 +1928,19 @@ kbd {
   font-size: 11.5px !important;
 }
 
+.inline-color-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inline-select {
+  width: 146px !important;
+  height: 28px !important;
+  padding: 0 8px !important;
+  font-size: 12px !important;
+}
+
 .color-hex-pair {
   display: flex;
   align-items: center;
@@ -1929,9 +1961,16 @@ kbd {
 
 /* 全局窗口风格快捷预设 */
 .global-style-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
+}
+
+.global-style-grid .btn {
+  flex: 1 1 auto;
+  height: 27px;
+  padding: 0 10px;
+  font-size: 11.5px;
 }
 
 /* 统一抽屉固定底栏与辅助线浮层 */
@@ -2162,13 +2201,13 @@ body.is-drag-over::after {
 }
 
 .stage-canvas.theme-light .mockup-floating-title.backdrop-pill {
-  background: rgba(255, 255, 255, 0.86);
-  border-color: var(--win-border-color, rgba(15, 23, 42, 0.14));
+  background: var(--title-pill-bg, rgba(255, 255, 255, 0.86));
+  border-color: var(--title-pill-border, var(--win-border-color, rgba(15, 23, 42, 0.14)));
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
 }
 
 .stage-canvas.theme-light .mockup-floating-title.backdrop-outline {
-  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.85);
+  -webkit-text-stroke: var(--title-stroke-width, 2px) var(--title-stroke-color, rgba(255, 255, 255, 0.85));
   text-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
 }
 
@@ -2208,4 +2247,346 @@ body.is-drag-over::after {
   background: rgba(124, 92, 255, 0.14);
   border-color: rgba(124, 92, 255, 0.36);
   color: #4c2ec9;
+}
+
+/* =========================================================
+   手账贴纸画布质感（通用变量驱动，兼容深色/浅色与任意配色预设）
+   ========================================================= */
+.stage-canvas.surface-sticker {
+  --sticker-ink: #64748b;
+  --sticker-surface: #1e2230;
+  --sticker-surface-alt: #262b3d;
+  --sticker-shadow: rgba(0, 0, 0, 0.72);
+  --sticker-text: #f8fafc;
+  --sticker-pill-bg: #2a3044;
+  --sticker-pill-text: #e2e8f0;
+  --sticker-badge-bg: #2f2a44;
+  --sticker-badge-text: #fde68a;
+  --sticker-accent: #8b6eff;
+  --sticker-accent-text: #ffffff;
+  --sticker-brand-dot: #fde68a;
+}
+
+.stage-canvas.theme-light.surface-sticker {
+  --sticker-ink: #334155;
+  --sticker-surface: #ffffff;
+  --sticker-surface-alt: #f1f5f9;
+  --sticker-shadow: rgba(15, 23, 42, 0.78);
+  --sticker-text: #1e293b;
+  --sticker-pill-bg: #f1f5f9;
+  --sticker-pill-text: #334155;
+  --sticker-badge-bg: #fef3c7;
+  --sticker-badge-text: #78350f;
+  --sticker-accent: #7c5cff;
+  --sticker-accent-text: #ffffff;
+  --sticker-brand-dot: #fde047;
+}
+
+.stage-canvas.surface-sticker .top-bar {
+  background: var(--sticker-surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 2.5px solid var(--sticker-ink);
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--sticker-shadow);
+}
+
+.stage-canvas.surface-sticker .top-bar.topbar-solid {
+  background: var(--sticker-surface-alt);
+}
+
+.stage-canvas.surface-sticker .top-bar.topbar-minimal {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.stage-canvas.surface-sticker .brand-pill {
+  background: var(--stage-accent, var(--sticker-accent));
+  border: 2px solid var(--sticker-ink);
+  border-radius: 999px;
+  color: var(--sticker-accent-text);
+  box-shadow: 2px 2px 0 var(--sticker-shadow);
+}
+
+.stage-canvas.surface-sticker .brand-pill::before {
+  background: var(--sticker-brand-dot);
+  box-shadow: 0 0 0 1.5px var(--sticker-ink);
+}
+
+.stage-canvas.surface-sticker .brand-divider {
+  background: rgba(128, 128, 128, 0.28);
+}
+
+.stage-canvas.surface-sticker .topic-title {
+  color: var(--sticker-text);
+}
+
+.stage-canvas.surface-sticker .subtitle-badge {
+  background: var(--sticker-pill-bg);
+  border: 1.5px solid var(--sticker-ink);
+  border-radius: 999px;
+  color: var(--sticker-pill-text);
+}
+
+.stage-canvas.surface-sticker .version-badge {
+  background: var(--sticker-badge-bg);
+  border: 1.5px solid var(--sticker-ink);
+  border-radius: 999px;
+  color: var(--sticker-badge-text);
+  box-shadow: 2px 2px 0 var(--sticker-shadow);
+}
+
+.stage-canvas.surface-sticker .mockup-titlebar {
+  background: var(--sticker-surface-alt);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: var(--win-border-color, var(--sticker-ink));
+  border-bottom: 2px dashed rgba(128, 128, 128, 0.35);
+  box-shadow: none;
+}
+
+.stage-canvas.surface-sticker .mockup-window-title {
+  color: var(--sticker-text);
+  font-weight: 700;
+}
+
+.stage-canvas.surface-sticker .mockup-screen-border {
+  border-color: var(--win-border-color, var(--sticker-ink));
+  box-shadow: none;
+}
+
+.stage-canvas.surface-sticker .mockup-floating-title.backdrop-pill {
+  padding: 6px 18px;
+  background: var(--title-pill-bg, var(--sticker-surface));
+  border: var(--title-pill-bw, 2.5px) solid var(--title-pill-border, var(--win-border-color, var(--sticker-ink)));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 3px 3px 0 var(--sticker-shadow);
+}
+
+.stage-canvas.surface-sticker .mockup-floating-title.backdrop-outline {
+  -webkit-text-stroke: var(--title-stroke-width, 4px) var(--title-stroke-color, var(--sticker-surface));
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--sticker-ink);
+}
+
+/* =========================================================
+   通用顶部手账装饰（纯 CSS 矢量，兼容磨砂玻璃与手账贴纸质感）
+   ========================================================= */
+/* 1. 斜纹胶带（居中） */
+.mockup-frame.decor-tape .mockup-screen-border::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 72px;
+  height: 16px;
+  border-radius: 3px;
+  transform: translateX(-50%) rotate(-1.8deg);
+  pointer-events: none;
+  z-index: 6;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--tape-a, rgba(167, 139, 250, 0.72)),
+    var(--tape-a, rgba(167, 139, 250, 0.72)) 6px,
+    var(--tape-a-stripe, rgba(255, 255, 255, 0.9)) 6px,
+    var(--tape-a-stripe, rgba(255, 255, 255, 0.9)) 12px
+  );
+  border: 1.5px solid var(--tape-border, rgba(15, 23, 42, 0.28));
+  box-shadow: 2px 2px 0 var(--tape-shadow, rgba(15, 23, 42, 0.22));
+}
+
+.mockup-frame.decor-tape:nth-of-type(even) .mockup-screen-border::before {
+  transform: translateX(-50%) rotate(1.8deg);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--tape-b, rgba(245, 208, 122, 0.74)),
+    var(--tape-b, rgba(245, 208, 122, 0.74)) 6px,
+    var(--tape-b-stripe, rgba(255, 250, 242, 0.92)) 6px,
+    var(--tape-b-stripe, rgba(255, 250, 242, 0.92)) 12px
+  );
+}
+
+/* 2. 双角胶带（左上 + 右上） */
+.mockup-frame.decor-corners .mockup-screen-border::before,
+.mockup-frame.decor-corners .mockup-screen-border::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 48px;
+  height: 14px;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 6;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--tape-a, rgba(167, 139, 250, 0.72)),
+    var(--tape-a, rgba(167, 139, 250, 0.72)) 5px,
+    var(--tape-a-stripe, rgba(255, 255, 255, 0.9)) 5px,
+    var(--tape-a-stripe, rgba(255, 255, 255, 0.9)) 10px
+  );
+  border: 1.5px solid var(--tape-border, rgba(15, 23, 42, 0.28));
+  box-shadow: 2px 2px 0 var(--tape-shadow, rgba(15, 23, 42, 0.22));
+}
+
+.mockup-frame.decor-corners .mockup-screen-border::before {
+  left: -12px;
+  transform: rotate(-34deg);
+}
+
+.mockup-frame.decor-corners .mockup-screen-border::after {
+  right: -12px;
+  transform: rotate(34deg);
+}
+
+.mockup-frame.decor-corners:nth-of-type(even) .mockup-screen-border::before,
+.mockup-frame.decor-corners:nth-of-type(even) .mockup-screen-border::after {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--tape-b, rgba(245, 208, 122, 0.74)),
+    var(--tape-b, rgba(245, 208, 122, 0.74)) 5px,
+    var(--tape-b-stripe, rgba(255, 250, 242, 0.92)) 5px,
+    var(--tape-b-stripe, rgba(255, 250, 242, 0.92)) 10px
+  );
+}
+
+/* 3. 圆头图钉 */
+.mockup-frame.decor-pin .mockup-screen-border::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 7;
+  background:
+    radial-gradient(circle at 34% 32%, rgba(255, 255, 255, 0.65) 0 22%, transparent 25%),
+    var(--decor-solid, #a78bfa);
+  border: 2px solid var(--decor-ink, #334155);
+  box-shadow: 2px 3px 0 var(--tape-shadow, rgba(15, 23, 42, 0.28));
+}
+
+.mockup-frame.decor-pin .mockup-screen-border::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 6;
+  background: var(--tape-shadow, rgba(15, 23, 42, 0.35));
+}
+
+/* 4. 回形针 */
+.mockup-frame.decor-clip .mockup-screen-border::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 16px;
+  height: 30px;
+  border-radius: 999px;
+  transform: translateX(-50%) rotate(8deg);
+  pointer-events: none;
+  z-index: 7;
+  border: 3px solid var(--decor-solid, #a78bfa);
+  background: transparent;
+  box-shadow: 2px 2px 0 var(--tape-shadow, rgba(15, 23, 42, 0.25));
+}
+
+.mockup-frame.decor-clip .mockup-screen-border::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 8px;
+  height: 19px;
+  border-radius: 0 0 999px 999px;
+  transform: translateX(-50%) rotate(8deg);
+  pointer-events: none;
+  z-index: 7;
+  border: 2.5px solid var(--decor-solid, #a78bfa);
+  border-top-color: transparent;
+  background: transparent;
+}
+
+/* 5. 糖果圆贴（三颗错落圆点贴纸） */
+.mockup-frame.decor-dots .mockup-screen-border::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 7;
+  background: var(--decor-solid, #a78bfa);
+  border: 2px solid var(--decor-ink, #334155);
+  box-shadow: 2px 2px 0 var(--tape-shadow, rgba(15, 23, 42, 0.24));
+}
+
+.mockup-frame.decor-dots .mockup-screen-border::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 6;
+  background: transparent;
+  box-shadow:
+    -14px 1px 0 0 var(--decor-alt, #f5d07a),
+    -14px 1px 0 1.8px var(--decor-ink, #334155),
+    14px 1px 0 0 var(--decor-alt, #f5d07a),
+    14px 1px 0 1.8px var(--decor-ink, #334155);
+}
+
+/* 6. 书签丝带 */
+.mockup-frame.decor-ribbon .mockup-screen-border::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 26px;
+  height: 24px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 6;
+  background: var(--decor-solid, #a78bfa);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+  filter: drop-shadow(2px 2px 0 var(--tape-shadow, rgba(15, 23, 42, 0.28)));
+}
+
+.mockup-frame.decor-ribbon .mockup-screen-border::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 7;
+  background: var(--decor-stripe, #ffffff);
+}
+
+/* 带原生顶栏样式时隐藏顶部手账装饰 */
+.mockup-frame.style-macos .mockup-screen-border::before,
+.mockup-frame.style-macos .mockup-screen-border::after,
+.mockup-frame.style-windows .mockup-screen-border::before,
+.mockup-frame.style-windows .mockup-screen-border::after {
+  display: none;
 }
